@@ -27,18 +27,38 @@ class EvaluatorTest {
     }
 
     @Test
-    fun shortPhraseNeedsEveryWord() {
-        val eval = Evaluator.evaluate(target("¿De dónde sos?"), heard("de", "sos"), Strictness.NORMAL)
-        assertFalse(eval.passed)
-        assertEquals(listOf("dónde"), eval.missing)
+    fun oneOrTwoWordsMustAllBeThere() {
+        assertFalse(Evaluator.evaluate(target("Muchas gracias"), heard("gracias"), Strictness.NORMAL).passed)
+        assertFalse(Evaluator.evaluate(target("Muchas gracias"), heard("gracias"), Strictness.EASY).passed)
+        assertTrue(Evaluator.evaluate(target("Muchas gracias"), heard("muchas", "gracias"), Strictness.STRICT).passed)
     }
 
     @Test
-    fun longPhraseForgivesOneWordButNotInStrictMode() {
-        val t = target("No entiendo, ¿podés repetir?")
-        val h = heard("no", "entiendo", "podés")
+    fun theKeyWordCannotBeLeftOut() {
+        val eval = Evaluator.evaluate(target("¿De dónde sos?"), heard("de", "sos"), Strictness.NORMAL)
+        assertFalse(eval.passed)
+        assertEquals(listOf("dónde"), eval.missing)
+        // Three words out of four used to be enough, whichever three.
+        val soda = target("¿Dónde encuentro el bicarbonato?")
+        assertFalse(Evaluator.evaluate(soda, heard("dónde", "encuentro", "el"), Strictness.NORMAL).passed)
+        assertTrue(Evaluator.evaluate(soda, heard("dónde", "encuentro", "bicarbonato"), Strictness.NORMAL).passed)
+    }
+
+    @Test
+    fun swallowedLittleWordsAreForgivenButNotInStrictMode() {
+        val t = target("Hablá más despacio, por favor.")
+        val h = heard("hablá", "despacio", "favor")
         assertTrue(Evaluator.evaluate(t, h, Strictness.NORMAL).passed)
         assertFalse(Evaluator.evaluate(t, h, Strictness.STRICT).passed)
+        assertEquals(listOf("más", "por"), Evaluator.evaluate(t, h, Strictness.NORMAL).missing)
+    }
+
+    @Test
+    fun easyModeLetsMoreThrough() {
+        val t = target("No entiendo, ¿podés repetir?")
+        val h = heard("no", "entiendo", "podés")
+        assertFalse(Evaluator.evaluate(t, h, Strictness.NORMAL).passed)
+        assertTrue(Evaluator.evaluate(t, h, Strictness.EASY).passed)
     }
 
     @Test
@@ -51,8 +71,10 @@ class EvaluatorTest {
     @Test
     fun lowConfidenceAndUnknownWordsDoNotCount() {
         val t = target("Estoy muy cansado")
-        val h = listOf(Heard("estoy", 1f), Heard("[unk]", 1f), Heard("muy", 0.2f), Heard("cansado", 1f))
-        assertFalse(Evaluator.evaluate(t, h, Strictness.NORMAL).passed)
+        val h = listOf(Heard("estoy", 1f), Heard("[unk]", 1f), Heard("muy", 1f), Heard("cansado", 0.2f))
+        val eval = Evaluator.evaluate(t, h, Strictness.NORMAL)
+        assertFalse(eval.passed)
+        assertEquals(listOf("cansado"), eval.missing)
     }
 
     @Test
@@ -77,8 +99,19 @@ class EvaluatorTest {
     }
 
     @Test
-    fun requiredWordCounts() {
-        assertEquals(listOf(1, 2, 3, 3, 4, 5, 6, 6), (1..8).map { Evaluator.required(it, Strictness.NORMAL) })
-        assertEquals(listOf(1, 2, 2, 3, 3, 4), (1..6).map { Evaluator.required(it, Strictness.EASY) })
+    fun scoreIsCountedInLettersAndLongWordsAreCapped() {
+        assertEquals(listOf(1, 2, 5, 8, 8), listOf("y", "de", "donde", "encuentro", "destornillador").map { Evaluator.weight(it) })
+        val eval = Evaluator.evaluate(target("Soy de Rusia"), heard("soy", "rusia"), Strictness.NORMAL)
+        assertEquals(0.8f, eval.score, 0.001f)
+        assertEquals(2, eval.matched)
+        assertEquals(3, eval.total)
+        assertEquals(0f, Evaluator.evaluate(target("Soy de Rusia"), emptyList(), Strictness.NORMAL).score, 0f)
+    }
+
+    @Test
+    fun repeatedWordsAreMatchedOnce() {
+        val t = target("No, no quiero nada")
+        assertFalse(Evaluator.evaluate(t, heard("no", "nada"), Strictness.NORMAL).passed)
+        assertTrue(Evaluator.evaluate(t, heard("no", "no", "quiero", "nada"), Strictness.STRICT).passed)
     }
 }

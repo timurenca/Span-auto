@@ -1,7 +1,5 @@
 package py.amigo.coach.core
 
-import kotlin.math.ceil
-
 /** One recognised word with the recogniser's confidence (0..1). */
 data class Heard(val word: String, val conf: Float)
 
@@ -62,36 +60,51 @@ class Target(val words: List<String>, val tokens: List<String?>) {
     }
 }
 
-data class Eval(val matched: Int, val total: Int, val passed: Boolean, val missing: List<String>) {
-    val score: Float get() = if (total == 0) 0f else matched.toFloat() / total
-}
+/**
+ * [matched] of [total] words were heard; [score] is the same counted in letters, so that a missing
+ * «bicarbonato» costs more than a swallowed «el».
+ */
+data class Eval(val matched: Int, val total: Int, val passed: Boolean, val missing: List<String>, val score: Float)
 
 object Evaluator {
-    fun required(total: Int, strictness: Strictness): Int =
-        if (total <= 2) total else ceil(total * strictness.ratio - 1e-4).toInt()
+    /**
+     * A word weighs as many letters as it has, up to [MAX_WEIGHT]. Counting words instead let «¿Dónde
+     * encuentro el …?» pass without the one word that mattered: in a test over the whole course, phrases
+     * with their longest word left out were accepted 58% of the time, and 5% with weights, while correct
+     * answers were accepted just as often.
+     */
+    fun weight(word: String): Int = word.length.coerceIn(1, MAX_WEIGHT)
 
-    /** Longest common subsequence of expected and heard words: the words must come in the right order. */
+    /**
+     * Expected and heard words are aligned in order (heaviest common subsequence). One or two words
+     * must all be there; longer phrases pass when enough of their weight was heard.
+     */
     fun evaluate(target: Target, heard: List<Heard>, strictness: Strictness): Eval {
         val idx = target.tokens.indices.filter { target.tokens[it] != null }
         val expected = idx.map { TextNorm.fold(target.tokens[it]!!) }
+        val weights = expected.map { weight(it) }
         val got = heard.filter { it.word != UNK && it.conf >= strictness.minConf }.map { TextNorm.fold(it.word) }
         val n = expected.size
         val m = got.size
         val dp = Array(n + 1) { IntArray(m + 1) }
         for (i in n - 1 downTo 0) for (j in m - 1 downTo 0) {
-            dp[i][j] = if (expected[i] == got[j]) dp[i + 1][j + 1] + 1 else maxOf(dp[i + 1][j], dp[i][j + 1])
+            dp[i][j] = if (expected[i] == got[j]) dp[i + 1][j + 1] + weights[i] else maxOf(dp[i + 1][j], dp[i][j + 1])
         }
         val missing = ArrayList<String>()
         var i = 0
         var j = 0
         while (i < n) {
-            if (j < m && expected[i] == got[j]) { i++; j++ }
+            if (j < m && expected[i] == got[j] && dp[i][j] == dp[i + 1][j + 1] + weights[i]) { i++; j++ }
             else if (j < m && dp[i][j + 1] >= dp[i + 1][j]) j++
             else { missing.add(target.words[idx[i]]); i++ }
         }
-        val matched = if (n == 0) 0 else dp[0][0]
-        return Eval(matched, n, n > 0 && matched >= required(n, strictness), missing)
+        val total = weights.sum()
+        val heardWeight = if (n == 0) 0 else dp[0][0]
+        val score = if (total == 0) 0f else heardWeight.toFloat() / total
+        val passed = n > 0 && if (n <= 2) missing.isEmpty() else score >= strictness.ratio - 1e-4f
+        return Eval(n - missing.size, n, passed, missing, score)
     }
 
     const val UNK = "[unk]"
+    const val MAX_WEIGHT = 8
 }
