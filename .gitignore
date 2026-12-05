@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+# Vosk speech models are downloaded by the Gradle task `downloadVoskModels`
+app/src/main/assets/models/
+app/vosk-cache/
+__pycache__/

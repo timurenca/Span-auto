@@ -1,0 +1,4 @@
+<resources>
+    <!-- Short and pronounceable: «Окей Google, открой Амиго». It is also the wake word inside a lesson. -->
+    <string name="app_name">Амиго</string>
+</resources>

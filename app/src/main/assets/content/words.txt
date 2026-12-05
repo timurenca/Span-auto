@@ -1,0 +1,417 @@
+# Самые ходовые слова. Формат тот же, что в phrases.txt:
+#   русский | español (Paraguay) | português (Brasil) | english | guaraní
+# Порядок строк = порядок изучения, самые нужные сверху. Дописывай свои строки в любой раздел.
+
+@ w-pron | Слова: я, ты, это | местоимения
+я | yo | eu | I | che
+ты | vos | você | you | nde
+он | él | ele | he | ha'e
+она | ella | ela | she |
+мы | nosotros | nós | we | ñande
+вы все | ustedes | vocês | you all | peẽ
+они | ellos | eles | they | ha'ekuéra
+это | esto | isso | this |
+то | eso | aquilo | that |
+мой | mi | meu | my |
+твой | tu | seu | your |
+наш | nuestro | nosso | our |
+всё | todo | tudo | everything |
+ничего | nada | nada | nothing |
+что-то | algo | algo | something |
+кто-то | alguien | alguém | someone |
+никто | nadie | ninguém | nobody |
+все люди | todos | todos | everyone |
+
+@ w-quest | Слова: вопросы | вопросы
+что | qué | o que | what | mba'e
+кто | quién | quem | who | máva
+где | dónde | onde | where | moõ
+когда | cuándo | quando | when | araka'e
+почему | por qué | por que | why | mba'ére
+как | cómo | como | how | mba'éicha
+сколько | cuánto | quanto | how much | mboy
+какой | cuál | qual | which |
+куда | adónde | para onde | where to |
+
+@ w-link | Слова: связки и наречия | связки, наречия
+и | y | e | and | ha
+или | o | ou | or |
+но | pero | mas | but |
+потому что | porque | porque | because |
+если | si | se | if |
+с кем-то | con | com | with |
+без | sin | sem | without |
+для | para | para | for |
+в | en | em | in |
+из | de | de | from |
+тоже | también | também | also |
+очень | muy | muito | very |
+много | mucho | bastante | a lot | heta
+мало | poco | pouco | a little |
+больше | más | mais | more |
+меньше | menos | menos | less |
+уже | ya | já | already |
+пока нет | todavía no | ainda não | not yet |
+только | solo | só | only |
+может быть | quizás | talvez | maybe |
+конечно | claro | claro | of course |
+здесь | acá | aqui | here | ko'ápe
+там | allá | lá | there | upépe
+сейчас | ahora | agora | now | ko'ág̃a
+потом | después | depois | later | upéi
+всегда | siempre | sempre | always |
+никогда | nunca | nunca | never |
+иногда | a veces | às vezes | sometimes |
+хорошо | bien | bem | well | porã
+плохо | mal | mal | badly | vai
+быстро | rápido | rápido | fast |
+медленно | despacio | devagar | slowly | mbegue
+близко | cerca | perto | near |
+далеко | lejos | longe | far | mombyry
+внутри | adentro | dentro | inside |
+снаружи | afuera | fora | outside |
+вместе | juntos | juntos | together |
+
+@ w-verb | Слова: глаголы | глаголы
+быть кем-то | ser | ser | to be |
+находиться | estar | estar | |
+иметь | tener | ter | to have |
+делать | hacer | fazer | to do |
+идти | ir | ir | to go |
+приходить | venir | vir | to come |
+хотеть | querer | querer | to want |
+мочь | poder | poder | to be able |
+знать | saber | saber | to know |
+говорить | hablar | falar | to speak |
+сказать | decir | dizer | to say |
+видеть | ver | ver | to see |
+смотреть | mirar | olhar | to look |
+слушать | escuchar | escutar | to listen |
+понимать | entender | entender | to understand |
+думать | pensar | pensar | to think |
+давать | dar | dar | to give |
+брать | agarrar | pegar | to take |
+покупать | comprar | comprar | to buy |
+продавать | vender | vender | to sell |
+платить | pagar | pagar | to pay |
+кушать | comer | comer | to eat |
+пить | tomar | beber | to drink |
+спать | dormir | dormir | to sleep |
+работать | trabajar | trabalhar | to work |
+жить | vivir | viver | to live |
+любить | amar | amar | to love |
+нуждаться | necesitar | precisar | to need |
+искать | buscar | procurar | to look for |
+находить | encontrar | encontrar | to find |
+ждать | esperar | esperar | to wait |
+помогать | ayudar | ajudar | to help |
+спрашивать | preguntar | perguntar | to ask |
+отвечать | responder | responder | to answer |
+открывать | abrir | abrir | to open |
+закрывать | cerrar | fechar | to close |
+начинать | empezar | começar | to start |
+заканчивать | terminar | terminar | to finish |
+учиться | aprender | aprender | to learn |
+читать | leer | ler | to read |
+писать | escribir | escrever | to write |
+звонить | llamar | ligar | to call |
+водить машину | manejar | dirigir | to drive |
+путешествовать | viajar | viajar | to travel |
+возвращаться | volver | voltar | to return |
+приезжать | llegar | chegar | to arrive |
+выходить | salir | sair | to go out |
+входить | entrar | entrar | to enter |
+оставаться | quedarse | ficar | to stay |
+нести | llevar | levar | to carry |
+приносить | traer | trazer | to bring |
+класть | poner | colocar | to put |
+менять | cambiar | trocar | to change |
+чинить | arreglar | consertar | to fix |
+готовить еду | cocinar | cozinhar | to cook |
+мыть | lavar | lavar | to wash |
+играть | jugar | jogar | to play |
+помнить | recordar | lembrar | to remember |
+забывать | olvidar | esquecer | to forget |
+пробовать | probar | experimentar | to try |
+чувствовать | sentir | sentir | to feel |
+верить | creer | acreditar | to believe |
+терять | perder | perder | to lose |
+выигрывать | ganar | ganhar | to win |
+отдыхать | descansar | descansar | to rest |
+ходить пешком | caminar | caminhar | to walk |
+бежать | correr | correr | to run |
+стоить | costar | custar | to cost |
+показывать | mostrar | mostrar | to show |
+посылать | mandar | mandar | to send |
+получать | recibir | receber | to receive |
+использовать | usar | usar | to use |
+резать | cortar | cortar | to cut |
+строить | construir | construir | to build |
+
+@ w-people | Слова: люди и семья | люди, семья
+человек | persona | pessoa | person |
+мужчина | hombre | homem | man | kuimba'e
+женщина | mujer | mulher | woman | kuña
+ребёнок | niño | criança | child | mitã
+друг | amigo | amigo | friend | angirũ
+семья | familia | família | family |
+отец | padre | pai | father | túva
+мать | madre | mãe | mother | sy
+сын | hijo | filho | son |
+дочь | hija | filha | daughter |
+брат | hermano | irmão | brother |
+сестра | hermana | irmã | sister |
+муж | marido | marido | husband |
+жена | esposa | esposa | wife |
+сосед | vecino | vizinho | neighbor |
+начальник | jefe | chefe | boss |
+люди | gente | gente | people |
+имя | nombre | nome | name | téra
+господин | señor | senhor | sir |
+госпожа | señora | senhora | madam |
+
+@ w-things | Слова: вещи и места | вещи, места
+дом | casa | casa | house | óga
+город | ciudad | cidade | city | táva
+страна | país | país | country | tetã
+улица | calle | rua | street |
+дорога | ruta | estrada | road | tape
+магазин | tienda | loja | shop |
+рынок | mercado | mercado | market |
+банк | banco | banco | bank |
+больница | hospital | hospital | hospital |
+аптека | farmacia | farmácia | pharmacy |
+школа | escuela | escola | school |
+работа | trabajo | trabalho | work | tembiapo
+деньги | plata | dinheiro | money | pirapire
+цена | precio | preço | price |
+вещь | cosa | coisa | thing |
+машина | auto | carro | car |
+автобус | colectivo | ônibus | bus |
+телефон | teléfono | celular | phone |
+ключ | llave | chave | key |
+дверь | puerta | porta | door | okẽ
+окно | ventana | janela | window |
+стол | mesa | mesa | table |
+стул | silla | cadeira | chair |
+кровать | cama | cama | bed |
+комната | pieza | quarto | room |
+кухня | cocina | cozinha | kitchen |
+туалет | baño | banheiro | bathroom |
+вода | agua | água | water | y
+свет | luz | luz | light |
+огонь | fuego | fogo | fire | tata
+бумага | papel | papel | paper |
+книга | libro | livro | book | aranduka
+сумка | bolso | bolsa | bag |
+одежда | ropa | roupa | clothes | ao
+обувь | zapatos | sapatos | shoes |
+инструмент | herramienta | ferramenta | tool |
+документ | documento | documento | document |
+паспорт | pasaporte | passaporte | passport |
+билет | pasaje | passagem | ticket |
+адрес | dirección | endereço | address |
+номер | número | número | number |
+слово | palabra | palavra | word | ñe'ẽ
+язык | idioma | idioma | language |
+вопрос | pregunta | pergunta | question |
+ответ | respuesta | resposta | answer |
+проблема | problema | problema | problem |
+помощь | ayuda | ajuda | help | pytyvõ
+место | lugar | lugar | place | tenda
+часть | parte | parte | part |
+конец | fin | fim | end |
+начало | principio | começo | beginning |
+бензин | nafta | gasolina | gasoline |
+сдача | vuelto | troco | change |
+подпись | firma | assinatura | signature |
+счёт в кафе | cuenta | conta | bill |
+
+@ w-food | Слова: продукты | продукты
+хлеб | pan | pão | bread | mbujape
+мясо | carne | carne | meat | so'o
+курица | pollo | frango | chicken | ryguasu
+рыба | pescado | peixe | fish | pira
+молоко | leche | leite | milk | kamby
+сыр | queso | queijo | cheese | kesu
+яйцо | huevo | ovo | egg | ryguasu rupi'a
+соль | sal | sal | salt | juky
+сахар | azúcar | açúcar | sugar |
+пищевая сода | bicarbonato | bicarbonato | baking soda |
+растительное масло | aceite | óleo | oil |
+мука | harina | farinha | flour |
+рис | arroz | arroz | rice |
+картофель | papa | batata | potato |
+помидор | tomate | tomate | tomato |
+лук | cebolla | cebola | onion |
+фрукты | fruta | fruta | fruit | yva
+яблоко | manzana | maçã | apple |
+банан | banana | banana | banana | pakova
+апельсин | naranja | laranja | orange |
+кофе | café | café | coffee |
+чай | té | chá | tea |
+пиво | cerveza | cerveja | beer |
+вино | vino | vinho | wine |
+сок | jugo | suco | juice |
+еда | comida | comida | food | tembi'u
+завтрак | desayuno | café da manhã | breakfast |
+обед | almuerzo | almoço | lunch |
+ужин | cena | jantar | dinner |
+нож | cuchillo | faca | knife | kyse
+стакан | vaso | copo | glass |
+тарелка | plato | prato | plate |
+
+@ w-body | Слова: тело и здоровье | тело
+голова | cabeza | cabeça | head | akã
+рука | mano | mão | hand | po
+нога | pierna | perna | leg |
+глаз | ojo | olho | eye | tesa
+рот | boca | boca | mouth | juru
+зуб | diente | dente | tooth | tãi
+сердце | corazón | coração | heart |
+живот | panza | barriga | belly |
+спина | espalda | costas | back |
+боль | dolor | dor | pain |
+врач | médico | médico | doctor |
+лекарство | remedio | remédio | medicine | pohã
+здоровье | salud | saúde | health |
+
+@ w-time | Слова: время и дни | календарь
+сегодня | hoy | hoje | today | ko ára
+завтра | mañana | amanhã | tomorrow | ko'ẽrõ
+вчера | ayer | ontem | yesterday | kuehe
+день | día | dia | day | ára
+ночь | noche | noite | night | pyhare
+утро | la mañana | manhã | morning | pyhareve
+после обеда | la tarde | tarde | afternoon | ka'aru
+неделя | semana | semana | week |
+месяц | mes | mês | month | jasy
+год | año | ano | year | ary
+час | hora | hora | hour |
+минута | minuto | minuto | minute |
+время | tiempo | tempo | time |
+рано | temprano | cedo | early |
+поздно | tarde | atrasado | late |
+понедельник | lunes | segunda-feira | Monday |
+вторник | martes | terça-feira | Tuesday |
+среда | miércoles | quarta-feira | Wednesday |
+четверг | jueves | quinta-feira | Thursday |
+пятница | viernes | sexta-feira | Friday |
+суббота | sábado | sábado | Saturday |
+воскресенье | domingo | domingo | Sunday |
+
+@ w-num | Слова: числа | числа, цифры
+один | uno | um | one | peteĩ
+два | dos | dois | two | mokõi
+три | tres | três | three | mbohapy
+четыре | cuatro | quatro | four | irundy
+пять | cinco | cinco | five | po
+шесть | seis | seis | six | poteĩ
+семь | siete | sete | seven | pokõi
+восемь | ocho | oito | eight | poapy
+девять | nueve | nove | nine | porundy
+десять | diez | dez | ten | pa
+двадцать | veinte | vinte | twenty |
+тридцать | treinta | trinta | thirty |
+сорок | cuarenta | quarenta | forty |
+пятьдесят | cincuenta | cinquenta | fifty |
+сто | cien | cem | one hundred | sa
+пятьсот | quinientos | quinhentos | five hundred |
+тысяча | mil | mil | one thousand | su
+миллион | un millón | um milhão | one million |
+половина | la mitad | metade | half |
+первый | primero | primeiro | first |
+последний | último | último | last |
+
+@ w-adj | Слова: какой? | качества, прилагательные
+большой | grande | grande | big | tuicha
+маленький | chico | pequeno | small | michĩ
+хороший | bueno | bom | good | iporã
+плохой | malo | ruim | bad | ivai
+новый | nuevo | novo | new | pyahu
+старый | viejo | velho | old | tuja
+длинный | largo | comprido | long | puku
+короткий | corto | curto | short | mbyky
+широкий | ancho | largo | wide |
+узкий | angosto | estreito | narrow |
+высокий | alto | alto | tall |
+низкий | bajo | baixo | low |
+толстый | grueso | grosso | thick |
+тонкий | fino | fino | thin |
+тяжёлый | pesado | pesado | heavy | pohýi
+лёгкий по весу | liviano | leve | light |
+горячий | caliente | quente | hot | haku
+холодный | frío | frio | cold | ro'ysã
+дорогой | caro | caro | expensive | hepy
+дешёвый | barato | barato | cheap |
+красивый | lindo | bonito | beautiful |
+трудный | difícil | difícil | difficult | hasy
+простой | fácil | fácil | easy |
+открытый | abierto | aberto | open |
+закрытый | cerrado | fechado | closed |
+полный | lleno | cheio | full | henyhẽ
+пустой | vacío | vazio | empty |
+чистый | limpio | limpo | clean | potĩ
+грязный | sucio | sujo | dirty | ky'a
+сухой | seco | seco | dry |
+мокрый | mojado | molhado | wet |
+твёрдый | duro | duro | hard |
+мягкий | blando | macio | soft |
+правильный | correcto | certo | correct |
+готовый | listo | pronto | ready |
+свободный | libre | livre | free |
+занятый | ocupado | ocupado | busy |
+важный | importante | importante | important |
+возможный | posible | possível | possible |
+одинаковый | igual | igual | the same |
+другой | otro | outro | other | ambue
+белый | blanco | branco | white | morotĩ
+чёрный | negro | preto | black | hũ
+красный | rojo | vermelho | red | pytã
+синий | azul | azul | blue | hovy
+зелёный | verde | verde | green |
+жёлтый | amarillo | amarelo | yellow | sa'yju
+
+@ w-tools | Слова: стройка | стройматериалы, материалы
+саморез | tornillo | parafuso | screw |
+гвоздь | clavo | prego | nail |
+молоток | martillo | martelo | hammer |
+дрель | taladro | furadeira | drill |
+отвёртка | destornillador | chave de fenda | screwdriver |
+пила | sierra | serra | saw |
+гайка | tuerca | porca | nut |
+длина | el largo | comprimento | length |
+ширина | el ancho | largura | width |
+высота | altura | altura | height |
+метр | metro | metro | meter |
+сантиметр | centímetro | centímetro | centimeter |
+штука | unidad | unidade | piece |
+древесина | madera | madeira | wood |
+металл | metal | metal | metal |
+стекло | vidrio | vidro | glass pane |
+кирпич | ladrillo | tijolo | brick |
+цемент | cemento | cimento | cement |
+песок | arena | areia | sand |
+краска | pintura | tinta | paint |
+клей | pegamento | cola | glue |
+провод | cable | fio | wire |
+труба | caño | cano | pipe |
+водопроводный кран | canilla | torneira | faucet |
+розетка | enchufe | tomada | power outlet |
+стремянка | escalera | escada | ladder |
+рулетка | cinta métrica | trena | tape measure |
+
+@ w-nature | Слова: погода и природа | погода, природа
+солнце | sol | sol | sun | kuarahy
+дождь | lluvia | chuva | rain | ama
+ветер | viento | vento | wind | yvytu
+жара | calor | calor | heat |
+небо | cielo | céu | sky | yvága
+земля | tierra | terra | earth | yvy
+река | río | rio | river | ysyry
+дерево | árbol | árvore | tree | yvyra
+собака | perro | cachorro | dog | jagua
+кошка | gato | gato | cat | mbarakaja
+птица | pájaro | pássaro | bird | guyra
+корова | vaca | vaca | cow | vaka
+лошадь | caballo | cavalo | horse | kavaju

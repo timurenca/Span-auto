@@ -1,0 +1,329 @@
+# Фразы. Формат строки:
+#   русский | español (Paraguay) | português (Brasil) | english | guaraní
+# Строка с "@" открывает тему:
+#   @ id | Название | слова для голосовой команды «тема …»
+# Пустая ячейка = в этом языке фразы нет. Цифры пишем словами. Порядок строк = порядок изучения.
+
+@ base | Основное | основное, главное
+Привет! | ¡Hola! | Oi! | Hi! |
+Как дела? | ¿Cómo estás? | Como vai? | How are you? | Mba'éichapa?
+Хорошо, а у тебя? | Bien, ¿y vos? | Bem, e você? | Fine, and you? | Iporã, ha nde?
+Спасибо. | Gracias. | Obrigado. | Thank you. | Aguyje.
+Большое спасибо. | Muchas gracias. | Muito obrigado. | Thank you very much. | Aguyjevete.
+Не за что. | De nada. | De nada. | You're welcome. |
+Будьте добры, пожалуйста. | Por favor. | Por favor. | Please. |
+Да. | Sí. | Sim. | Yes. | Heẽ.
+Нет. | No. | Não. | No. | Nahániri.
+Извините. | Perdón. | Desculpa. | Sorry. |
+Разрешите пройти. | Permiso. | Com licença. | Excuse me. |
+Доброе утро. | Buen día. | Bom dia. | Good morning. |
+Добрый день. | Buenas tardes. | Boa tarde. | Good afternoon. |
+Добрый вечер. | Buenas noches. | Boa noite. | Good evening. |
+Я не понимаю. | No entiendo. | Não entendo. | I don't understand. |
+Можешь повторить? | ¿Podés repetir? | Pode repetir? | Can you repeat that? |
+Говори медленнее, пожалуйста. | Hablá más despacio, por favor. | Fale mais devagar, por favor. | Please speak more slowly. |
+Я не знаю. | No sé. | Não sei. | I don't know. | Ndaikuaái.
+Как это называется? | ¿Cómo se llama esto? | Como se chama isso? | What is this called? |
+Что это значит? | ¿Qué significa esto? | O que significa isso? | What does this mean? |
+Что это? | ¿Qué es esto? | O que é isso? | What is this? | Mba'épa kóva?
+Как сказать это по-испански? | ¿Cómo se dice esto en español? | | |
+Как сказать это по-португальски? | | Como se diz isso em português? | |
+Как сказать это по-английски? | | | How do you say this in English? |
+Хорошо, договорились. | Dale, de acuerdo. | Tá bom, combinado. | Okay, deal. |
+Одну минуту. | Un momento. | Um momento. | One moment. |
+Помогите мне, пожалуйста. | Ayúdeme, por favor. | Me ajude, por favor. | Help me, please. |
+Добро пожаловать. | Bienvenido. | Bem-vindo. | Welcome. | Eguahẽ porãite.
+До свидания. | Chau, hasta luego. | Tchau, até logo. | Goodbye, see you later. | Jajotopata.
+До завтра. | Hasta mañana. | Até amanhã. | See you tomorrow. | Ko'ẽrõ peve.
+
+@ intro | Знакомство | знакомство
+Как тебя зовут? | ¿Cómo te llamás? | Como você se chama? | What's your name? | Mba'éichapa nde réra?
+Меня зовут — и назови своё имя. | Me llamo | Eu me chamo | My name is | Che réra
+Очень приятно. | Mucho gusto. | Muito prazer. | Nice to meet you. |
+Взаимно. | Igualmente. | Igualmente. | Likewise. |
+Откуда ты? | ¿De dónde sos? | De onde você é? | Where are you from? | Moõguápa nde?
+Я из России. | Soy de Rusia. | Eu sou da Rússia. | I'm from Russia. | Che Rusiagua.
+Я говорю по-русски. | Hablo ruso. | Eu falo russo. | I speak Russian. |
+Я живу в Парагвае. | Vivo en Paraguay. | Eu moro no Paraguai. | I live in Paraguay. | Che aiko Paraguáipe.
+Я здесь недавно. | Estoy acá hace poco. | Estou aqui há pouco tempo. | I haven't been here long. |
+Я живу здесь три месяца. | Vivo acá hace tres meses. | Moro aqui há três meses. | I've lived here for three months. |
+Я немного говорю по-испански. | Hablo un poco de español. | | |
+Я немного говорю по-португальски. | | Falo um pouco de português. | |
+Я немного говорю по-английски. | | | I speak a little English. |
+Я немного говорю на гуарани. | | | | Che añe'ẽ michĩmi guaraníme.
+Я учу испанский. | Estoy aprendiendo español. | | |
+Я учу португальский. | | Estou aprendendo português. | |
+Я учу английский. | | | I'm learning English. |
+Ты говоришь по-английски? | ¿Hablás inglés? | Você fala inglês? | |
+Ты говоришь по-русски? | ¿Hablás ruso? | Você fala russo? | Do you speak Russian? |
+Сколько тебе лет? | ¿Cuántos años tenés? | Quantos anos você tem? | How old are you? |
+Мне сорок лет. | Tengo cuarenta años. | Tenho quarenta anos. | I'm forty years old. |
+У тебя есть семья? | ¿Tenés familia? | Você tem família? | Do you have a family? |
+Я женат. | Estoy casado. | Sou casado. | I'm married. |
+У меня двое детей. | Tengo dos hijos. | Tenho dois filhos. | I have two children. |
+Это моя жена. | Ella es mi esposa. | Esta é minha esposa. | This is my wife. |
+Это мой друг. | Él es mi amigo. | Este é meu amigo. | This is my friend. |
+Рад познакомиться с тобой. | Un gusto conocerte. | Prazer em te conhecer. | It's a pleasure to meet you. |
+
+@ talk | Разговор и встреча | разговор, встреча
+Чем ты занимаешься? | ¿A qué te dedicás? | O que você faz? | What do you do? |
+Кем ты работаешь? | ¿En qué trabajás? | Em que você trabalha? | What's your job? |
+Я работаю на себя. | Trabajo por mi cuenta. | Trabalho por conta própria. | I work for myself. |
+У меня свой бизнес. | Tengo mi propio negocio. | Tenho meu próprio negócio. | I have my own business. |
+Я работаю в сфере технологий. | Trabajo en tecnología. | Trabalho com tecnologia. | I work in tech. |
+Я инженер. | Soy ingeniero. | Sou engenheiro. | I'm an engineer. |
+Почему ты приехал в Парагвай? | ¿Por qué viniste a Paraguay? | Por que você veio para o Paraguai? | Why did you come to Paraguay? |
+Мне здесь нравится. | Me gusta acá. | Eu gosto daqui. | I like it here. |
+Мне нравятся здешние люди. | Me gusta la gente de acá. | Gosto das pessoas daqui. | I like the people here. |
+Здесь спокойно и тепло. | Acá es tranquilo y hace calor. | Aqui é tranquilo e quente. | It's calm and warm here. |
+А ты давно здесь живёшь? | ¿Y vos hace mucho que vivís acá? | E você mora aqui há muito tempo? | Have you lived here long? |
+Ты здесь родился? | ¿Naciste acá? | Você nasceu aqui? | Were you born here? |
+Что посоветуешь посмотреть? | ¿Qué me recomendás visitar? | O que você recomenda visitar? | What do you recommend seeing? |
+Где здесь вкусно поесть? | ¿Dónde se come rico por acá? | Onde se come bem por aqui? | Where is a good place to eat around here? |
+Чем ты увлекаешься? | ¿Qué te gusta hacer? | O que você gosta de fazer? | What do you like to do? |
+Я люблю путешествовать. | Me gusta viajar. | Gosto de viajar. | I like to travel. |
+Что ты думаешь об этом? | ¿Qué pensás de esto? | O que você acha disso? | What do you think about this? |
+Я согласен. | Estoy de acuerdo. | Concordo. | I agree. |
+Отличная идея! | ¡Qué buena idea! | Que boa ideia! | Great idea! |
+Правда? Как интересно! | ¿En serio? ¡Qué interesante! | Sério? Que interessante! | Really? How interesting! |
+Дай мне свой номер. | Pasame tu número. | Me passa seu número. | Give me your number. |
+У тебя есть ватсап? | ¿Tenés WhatsApp? | Você tem WhatsApp? | Do you have WhatsApp? |
+Было приятно поговорить. | Fue un gusto hablar con vos. | Foi um prazer falar com você. | It was nice talking to you. |
+Увидимся в следующий раз. | Nos vemos la próxima. | A gente se vê na próxima. | See you next time. |
+Давай выпьем кофе. | Vamos a tomar un café. | Vamos tomar um café. | Let's have a coffee. |
+
+@ feel | Чувства и состояние | чувства, состояние
+Я устал. | Estoy cansado. | Estou cansado. | I'm tired. | Che kane'õ.
+Я голоден. | Tengo hambre. | Estou com fome. | I'm hungry. | Che vare'a.
+Я хочу пить. | Tengo sed. | Estou com sede. | I'm thirsty. | Che y'uhéi.
+Я хочу спать. | Tengo sueño. | Estou com sono. | I'm sleepy. |
+Мне жарко. | Tengo calor. | Estou com calor. | I'm hot. |
+Мне холодно. | Tengo frío. | Estou com frio. | I'm cold. |
+Я рад. | Estoy contento. | Estou feliz. | I'm happy. | Che avy'a.
+Мне грустно. | Estoy triste. | Estou triste. | I'm sad. |
+Я волнуюсь. | Estoy nervioso. | Estou nervoso. | I'm nervous. |
+Я занят. | Estoy ocupado. | Estou ocupado. | I'm busy. |
+Всё в порядке. | Todo bien. | Tudo bem. | Everything is fine. | Iporãmba.
+Я плохо себя чувствую. | Me siento mal. | Estou me sentindo mal. | I don't feel well. |
+Мне нравится. | Me gusta. | Eu gosto. | I like it. |
+Мне не нравится. | No me gusta. | Não gosto. | I don't like it. |
+Мне очень нравится! | ¡Me encanta! | Adorei! | I love it! |
+Я скучаю по дому. | Extraño mi casa. | Estou com saudade de casa. | I miss home. |
+Не беспокойся. | No te preocupes. | Não se preocupe. | Don't worry. |
+Мне всё равно. | Me da igual. | Tanto faz. | I don't mind. |
+Я уверен. | Estoy seguro. | Tenho certeza. | I'm sure. |
+Я не уверен. | No estoy seguro. | Não tenho certeza. | I'm not sure. |
+Как здорово! | ¡Qué bueno! | Que legal! | That's great! |
+Как жаль. | Qué lástima. | Que pena. | What a pity. |
+Я тебя люблю. | Te quiero. | Eu te amo. | I love you. | Rohayhu.
+
+@ shop | Магазин | магазин, покупки
+Сколько это стоит? | ¿Cuánto cuesta esto? | Quanto custa isso? | How much is this? | Mboýpa hepy?
+Сколько с меня? | ¿Cuánto es? | Quanto deu? | How much do I owe? |
+Это очень дорого. | Es muy caro. | Está muito caro. | That's too expensive. | Hepyeterei.
+Есть что-нибудь подешевле? | ¿Tenés algo más barato? | Tem algo mais barato? | Do you have anything cheaper? |
+Можно скидку? | ¿Me hacés un descuento? | Pode fazer um desconto? | Can I get a discount? |
+Я просто смотрю. | Solo estoy mirando. | Só estou olhando. | I'm just looking. |
+Я это беру. | Lo llevo. | Vou levar. | I'll take it. |
+Где найти хлеб? | ¿Dónde encuentro el pan? | Onde encontro o pão? | Where can I find the bread? |
+Где найти соду? | ¿Dónde encuentro el bicarbonato? | Onde encontro o bicarbonato? | Where can I find baking soda? |
+У вас есть молоко? | ¿Tenés leche? | Tem leite? | Do you have milk? |
+Мне нужен килограмм мяса. | Necesito un kilo de carne. | Preciso de um quilo de carne. | I need a kilo of meat. |
+Дайте полкило, пожалуйста. | Dame medio kilo, por favor. | Me dá meio quilo, por favor. | Half a kilo, please. |
+Можно заплатить картой? | ¿Puedo pagar con tarjeta? | Posso pagar com cartão? | Can I pay by card? |
+Только наличные? | ¿Solo efectivo? | Só dinheiro? | Cash only? |
+У вас есть сдача? | ¿Tenés vuelto? | Tem troco? | Do you have change? |
+Мне нужен пакет. | Necesito una bolsa. | Preciso de uma sacola. | I need a bag. |
+Чек, пожалуйста. | La factura, por favor. | A nota fiscal, por favor. | The receipt, please. |
+Где касса? | ¿Dónde está la caja? | Onde fica o caixa? | Where is the checkout? |
+Во сколько вы закрываетесь? | ¿A qué hora cierran? | Que horas vocês fecham? | What time do you close? |
+Есть другой размер? | ¿Tenés otro talle? | Tem outro tamanho? | Do you have another size? |
+Есть другой цвет? | ¿Tenés otro color? | Tem outra cor? | Do you have another color? |
+Можно примерить? | ¿Me lo puedo probar? | Posso experimentar? | Can I try it on? |
+Это свежее? | ¿Está fresco? | Está fresco? | Is it fresh? |
+Мне нужно вот это. | Necesito esto. | Preciso disso. | I need this. |
+Больше ничего, спасибо. | Nada más, gracias. | Mais nada, obrigado. | Nothing else, thanks. |
+
+@ tools | Стройка и инструменты | стройка, инструменты, ремонт
+Мне нужны саморезы. | Necesito tornillos. | Preciso de parafusos. | I need screws. |
+Саморезы по дереву. | Tornillos para madera. | Parafusos para madeira. | Wood screws. |
+Саморезы по металлу. | Tornillos para metal. | Parafusos para metal. | Metal screws. |
+Какой длины? | ¿De qué largo? | De que comprimento? | What length? |
+Какая у этого длина? | ¿Qué largo tiene esto? | Qual é o comprimento disso? | How long is this? |
+Мне нужен саморез длиной пять сантиметров. | Necesito un tornillo de cinco centímetros de largo. | Preciso de um parafuso de cinco centímetros de comprimento. | I need a screw five centimeters long. |
+Есть подлиннее? | ¿Tenés uno más largo? | Tem um mais comprido? | Do you have a longer one? |
+Есть покороче? | ¿Tenés uno más corto? | Tem um mais curto? | Do you have a shorter one? |
+Есть потолще? | ¿Tenés uno más grueso? | Tem um mais grosso? | Do you have a thicker one? |
+Какой диаметр? | ¿Qué diámetro tiene? | Qual é o diâmetro? | What's the diameter? |
+Мне нужно два метра кабеля. | Necesito dos metros de cable. | Preciso de dois metros de cabo. | I need two meters of cable. |
+Мне нужна дрель. | Necesito un taladro. | Preciso de uma furadeira. | I need a drill. |
+Мне нужен молоток. | Necesito un martillo. | Preciso de um martelo. | I need a hammer. |
+Мне нужна отвёртка. | Necesito un destornillador. | Preciso de uma chave de fenda. | I need a screwdriver. |
+Мне нужны гвозди. | Necesito clavos. | Preciso de pregos. | I need nails. |
+Мне нужны дюбели. | Necesito tarugos. | Preciso de buchas. | I need wall plugs. |
+Мне нужна краска. | Necesito pintura. | Preciso de tinta. | I need paint. |
+Мне нужен клей. | Necesito pegamento. | Preciso de cola. | I need glue. |
+Мне нужна лампочка. | Necesito un foco. | Preciso de uma lâmpada. | I need a light bulb. |
+Мне нужна труба. | Necesito un caño. | Preciso de um cano. | I need a pipe. |
+Сколько стоит метр? | ¿Cuánto sale el metro? | Quanto custa o metro? | How much per meter? |
+Продаёте поштучно? | ¿Vendés por unidad? | Vende por unidade? | Do you sell them individually? |
+Дайте десять штук. | Dame diez unidades. | Me dá dez unidades. | Give me ten pieces. |
+Где ближайший строительный магазин? | ¿Dónde hay una ferretería cerca? | Onde tem uma loja de ferragens perto? | Where is the nearest hardware store? |
+Можете показать? | ¿Me lo podés mostrar? | Pode me mostrar? | Can you show me? |
+Мне нужно такое же. | Necesito uno igual a este. | Preciso de um igual a este. | I need one like this. |
+
+@ food | Еда и кафе | еда, кафе, ресторан
+Столик на двоих, пожалуйста. | Una mesa para dos, por favor. | Uma mesa para dois, por favor. | A table for two, please. |
+Меню, пожалуйста. | El menú, por favor. | O cardápio, por favor. | The menu, please. |
+Что вы посоветуете? | ¿Qué me recomendás? | O que você recomenda? | What do you recommend? |
+Я хочу вот это. | Quiero esto. | Quero isso. | I'd like this. |
+Воду без газа, пожалуйста. | Un agua sin gas, por favor. | Uma água sem gás, por favor. | Still water, please. |
+Кофе с молоком, пожалуйста. | Un café con leche, por favor. | Um café com leite, por favor. | Coffee with milk, please. |
+Холодное пиво, пожалуйста. | Una cerveza bien fría, por favor. | Uma cerveja bem gelada, por favor. | A cold beer, please. |
+Без сахара. | Sin azúcar. | Sem açúcar. | No sugar. |
+Не острое. | Que no sea picante. | Sem pimenta. | Not spicy. |
+Я не ем мясо. | No como carne. | Não como carne. | I don't eat meat. |
+У меня аллергия. | Tengo alergia. | Tenho alergia. | I have an allergy. |
+Очень вкусно! | ¡Está muy rico! | Está uma delícia! | It's delicious! | Heterei!
+Счёт, пожалуйста. | La cuenta, por favor. | A conta, por favor. | The check, please. |
+С собой, пожалуйста. | Para llevar, por favor. | Para viagem, por favor. | To go, please. |
+Ещё одно, пожалуйста. | Otro más, por favor. | Mais um, por favor. | One more, please. |
+Приятного аппетита. | Buen provecho. | Bom apetite. | Enjoy your meal. |
+Где туалет? | ¿Dónde está el baño? | Onde fica o banheiro? | Where is the bathroom? |
+Сдачи не надо. | Quedate con el vuelto. | Pode ficar com o troco. | Keep the change. |
+Можно ещё хлеба? | ¿Me traés más pan? | Pode trazer mais pão? | Could I have more bread? |
+Сколько ждать? | ¿Cuánto hay que esperar? | Quanto tempo de espera? | How long is the wait? |
+Я хочу попробовать чипу. | Quiero probar la chipa. | | |
+Давай выпьем терере. | Vamos a tomar tereré. | | |
+
+@ border | Таможня и документы | таможня, граница, документы
+Вот мой паспорт. | Acá está mi pasaporte. | Aqui está meu passaporte. | Here is my passport. |
+Мне нечего декларировать. | No tengo nada que declarar. | Não tenho nada a declarar. | I have nothing to declare. |
+Я турист. | Soy turista. | Sou turista. | I'm a tourist. |
+Я здесь по работе. | Estoy acá por trabajo. | Estou aqui a trabalho. | I'm here on business. |
+Какова цель вашей поездки? | ¿Cuál es el motivo de su viaje? | Qual é o motivo da sua viagem? | What is the purpose of your visit? |
+Я пробуду две недели. | Voy a quedarme dos semanas. | Vou ficar duas semanas. | I'm staying for two weeks. |
+Я остановлюсь в отеле. | Voy a quedarme en un hotel. | Vou ficar em um hotel. | I'm staying at a hotel. |
+Это личные вещи. | Son cosas personales. | São objetos pessoais. | These are personal belongings. |
+Это для личного пользования. | Es para uso personal. | É para uso pessoal. | It's for personal use. |
+Откройте чемодан, пожалуйста. | Abra la valija, por favor. | Abra a mala, por favor. | Please open your suitcase. |
+Нужно ли платить пошлину? | ¿Tengo que pagar impuestos? | Preciso pagar imposto? | Do I have to pay duty? |
+Я везу с собой наличные. | Llevo dinero en efectivo. | Estou levando dinheiro em espécie. | I'm carrying cash. |
+Я еду транзитом. | Estoy en tránsito. | Estou em trânsito. | I'm in transit. |
+Где получить багаж? | ¿Dónde retiro el equipaje? | Onde retiro a bagagem? | Where do I pick up my luggage? |
+Мой багаж не прилетел. | Mi equipaje no llegó. | Minha bagagem não chegou. | My luggage didn't arrive. |
+Где мне подписать? | ¿Dónde tengo que firmar? | Onde eu assino? | Where do I sign? |
+Какие документы нужны? | ¿Qué documentos necesito? | Quais documentos eu preciso? | What documents do I need? |
+Сколько времени это займёт? | ¿Cuánto tiempo tarda? | Quanto tempo demora? | How long does it take? |
+У меня есть вид на жительство. | Tengo residencia. | Tenho residência. | I have a residence permit. |
+У меня ещё нет седулы. | Todavía no tengo cédula. | | |
+Мне нужна копия. | Necesito una copia. | Preciso de uma cópia. | I need a copy. |
+Мне нужно продлить визу. | Necesito renovar la visa. | Preciso renovar o visto. | I need to extend my visa. |
+Где миграционная служба? | ¿Dónde queda Migraciones? | Onde fica a imigração? | Where is the immigration office? |
+
+@ road | Дорога и транспорт | дорога, транспорт, машина
+Где остановка автобуса? | ¿Dónde está la parada del colectivo? | Onde fica o ponto de ônibus? | Where is the bus stop? |
+Этот автобус идёт в центр? | ¿Este colectivo va al centro? | Este ônibus vai para o centro? | Does this bus go downtown? |
+Сколько стоит проезд? | ¿Cuánto sale el pasaje? | Quanto custa a passagem? | How much is the fare? |
+Остановите здесь, пожалуйста. | Pare acá, por favor. | Pare aqui, por favor. | Stop here, please. |
+Как доехать до центра? | ¿Cómo llego al centro? | Como chego ao centro? | How do I get downtown? |
+Это далеко? | ¿Queda lejos? | Fica longe? | Is it far? |
+Это близко. | Queda cerca. | Fica perto. | It's nearby. |
+Поверните направо. | Doble a la derecha. | Vire à direita. | Turn right. |
+Поверните налево. | Doble a la izquierda. | Vire à esquerda. | Turn left. |
+Езжайте прямо. | Siga derecho. | Siga em frente. | Go straight. |
+Где заправка? | ¿Dónde hay una estación de servicio? | Onde tem um posto de gasolina? | Where is a gas station? |
+Полный бак, пожалуйста. | Lleno, por favor. | Completa, por favor. | Fill it up, please. |
+У меня спустило колесо. | Se me pinchó una rueda. | Meu pneu furou. | I have a flat tire. |
+Где шиномонтаж? | ¿Dónde hay una gomería? | Onde tem uma borracharia? | Where is a tire shop? |
+Моя машина сломалась. | Se me descompuso el auto. | Meu carro quebrou. | My car broke down. |
+Где можно припарковаться? | ¿Dónde puedo estacionar? | Onde posso estacionar? | Where can I park? |
+Мне нужно такси. | Necesito un taxi. | Preciso de um táxi. | I need a taxi. |
+Отвезите меня по этому адресу. | Lléveme a esta dirección. | Me leve a este endereço. | Take me to this address. |
+Билет в одну сторону. | Un pasaje de ida. | Uma passagem só de ida. | A one-way ticket. |
+Туда и обратно. | Ida y vuelta. | Ida e volta. | Round trip. |
+Во сколько отправление? | ¿A qué hora sale? | Que horas sai? | What time does it leave? |
+Я заблудился. | Estoy perdido. | Estou perdido. | I'm lost. |
+Покажите на карте. | Muéstreme en el mapa. | Me mostre no mapa. | Show me on the map. |
+Вот мои права. | Acá está mi registro. | Aqui está minha carteira de motorista. | Here is my driver's license. |
+
+@ health | Здоровье и помощь | здоровье, врач, аптека
+Мне нужен врач. | Necesito un médico. | Preciso de um médico. | I need a doctor. |
+Где аптека? | ¿Dónde hay una farmacia? | Onde tem uma farmácia? | Where is a pharmacy? |
+У меня болит голова. | Me duele la cabeza. | Estou com dor de cabeça. | I have a headache. |
+У меня болит живот. | Me duele la panza. | Estou com dor de barriga. | My stomach hurts. |
+У меня температура. | Tengo fiebre. | Estou com febre. | I have a fever. |
+Здесь болит. | Me duele acá. | Dói aqui. | It hurts here. |
+Мне нужно что-нибудь от боли. | Necesito algo para el dolor. | Preciso de algo para dor. | I need something for the pain. |
+Мне нужно в больницу. | Necesito ir al hospital. | Preciso ir ao hospital. | I need to go to the hospital. |
+У меня есть страховка. | Tengo seguro médico. | Tenho plano de saúde. | I have health insurance. |
+Это срочно. | Es urgente. | É urgente. | It's urgent. |
+Вызовите скорую. | Llame a una ambulancia. | Chame uma ambulância. | Call an ambulance. |
+Вызовите полицию. | Llame a la policía. | Chame a polícia. | Call the police. |
+Помогите! | ¡Ayuda! | Socorro! | Help! |
+У меня украли телефон. | Me robaron el teléfono. | Roubaram meu celular. | My phone was stolen. |
+Я потерял паспорт. | Perdí mi pasaporte. | Perdi meu passaporte. | I lost my passport. |
+
+@ time | Время и деньги | время, деньги
+Который час? | ¿Qué hora es? | Que horas são? | What time is it? |
+Сейчас три часа. | Son las tres. | São três horas. | It's three o'clock. |
+Во сколько? | ¿A qué hora? | A que horas? | At what time? |
+Встретимся завтра в десять. | Nos vemos mañana a las diez. | A gente se vê amanhã às dez. | See you tomorrow at ten. |
+Я опаздываю. | Estoy llegando tarde. | Estou atrasado. | I'm running late. |
+Буду через пять минут. | Llego en cinco minutos. | Chego em cinco minutos. | I'll be there in five minutes. |
+Во сколько вы открываетесь? | ¿A qué hora abren? | Que horas vocês abrem? | What time do you open? |
+На следующей неделе. | La semana que viene. | Na semana que vem. | Next week. |
+Прямо сейчас. | Ahora mismo. | Agora mesmo. | Right now. |
+Чуть позже. | Más tarde. | Mais tarde. | A bit later. |
+Где можно поменять деньги? | ¿Dónde puedo cambiar plata? | Onde posso trocar dinheiro? | Where can I exchange money? |
+Какой курс доллара? | ¿A cuánto está el dólar? | Quanto está o dólar? | What's the dollar rate? |
+Где банкомат? | ¿Dónde hay un cajero? | Onde tem um caixa eletrônico? | Where is an ATM? |
+Сто тысяч гуарани. | Cien mil guaraníes. | | |
+Пятьдесят тысяч. | Cincuenta mil. | Cinquenta mil. | Fifty thousand. |
+У меня нет мелочи. | No tengo cambio. | Não tenho trocado. | I don't have small change. |
+
+@ home | Жильё и быт | жильё, квартира
+Я ищу квартиру в аренду. | Busco un departamento para alquilar. | Procuro um apartamento para alugar. | I'm looking for an apartment to rent. |
+Сколько стоит аренда в месяц? | ¿Cuánto sale el alquiler por mes? | Quanto é o aluguel por mês? | How much is the rent per month? |
+Коммунальные услуги включены? | ¿Los servicios están incluidos? | As contas estão incluídas? | Are utilities included? |
+Нет воды. | No hay agua. | Não tem água. | There's no water. |
+Нет света. | No hay luz. | Não tem luz. | There's no electricity. |
+Интернет не работает. | No funciona internet. | A internet não funciona. | The internet isn't working. |
+Кондиционер не работает. | El aire no funciona. | O ar-condicionado não funciona. | The air conditioner isn't working. |
+Можешь починить? | ¿Lo podés arreglar? | Você pode consertar? | Can you fix it? |
+Какой пароль от вайфая? | ¿Cuál es la clave del wifi? | Qual é a senha do wifi? | What's the wifi password? |
+Мне нужен мастер. | Necesito un técnico. | Preciso de um técnico. | I need a repairman. |
+Когда ты сможешь прийти? | ¿Cuándo podés venir? | Quando você pode vir? | When can you come? |
+У вас есть свободный номер? | ¿Tenés una habitación libre? | Tem um quarto livre? | Do you have a room available? |
+На одну ночь. | Por una noche. | Por uma noite. | For one night. |
+Вот ключи. | Acá están las llaves. | Aqui estão as chaves. | Here are the keys. |
+
+@ work | Работа и дела | работа, дела, бизнес
+Давайте встретимся. | Vamos a reunirnos. | Vamos nos reunir. | Let's meet. |
+Во сколько встреча? | ¿A qué hora es la reunión? | Que horas é a reunião? | What time is the meeting? |
+Пришли мне сообщение. | Mandame un mensaje. | Me manda uma mensagem. | Send me a message. |
+Я перезвоню позже. | Te llamo más tarde. | Te ligo mais tarde. | I'll call you back later. |
+Сколько это будет стоить? | ¿Cuánto va a costar? | Quanto vai custar? | How much will it cost? |
+Когда будет готово? | ¿Cuándo va a estar listo? | Quando vai ficar pronto? | When will it be ready? |
+Мне нужен счёт-фактура. | Necesito factura. | Preciso de nota fiscal. | I need an invoice. |
+Давайте подпишем договор. | Vamos a firmar el contrato. | Vamos assinar o contrato. | Let's sign the contract. |
+Мне нужно подумать. | Tengo que pensarlo. | Preciso pensar. | I need to think about it. |
+По рукам. | Trato hecho. | Fechado. | It's a deal. |
+Я хочу открыть счёт в банке. | Quiero abrir una cuenta en el banco. | Quero abrir uma conta no banco. | I want to open a bank account. |
+Можешь прислать адрес? | ¿Me mandás la dirección? | Pode me mandar o endereço? | Can you send me the address? |
+Нет проблем. | No hay problema. | Sem problema. | No problem. |
+Я этим займусь. | Yo me encargo. | Eu cuido disso. | I'll take care of it. |
+Это важно. | Es importante. | É importante. | It's important. |
+
+@ local | Парагвайские словечки | парагвай, местное
+Как оно? Всё спокойно? | ¿Qué tal? ¿Todo tranquilo? | | |
+Спокойно, без проблем. | Tranquilo nomás. | | |
+Ладно, давай. | Dale. | | | Néi.
+Круто! | ¡Qué purete! | | |
+Сообщу тебе чуть позже. | Ahora después te aviso. | | |
+Передай мне воду, пожалуйста. | Pasame el agua, por favor. | | |
+У тебя есть деньги? | ¿Tenés plata? | | |
+Пойдём поедим асадо. | Vamos a comer un asado. | | |
+Какая жара! | ¡Qué calor hace! | | | Hakueterei!
+Увидимся, друг. | Nos vemos, amigo. | | |
+Счастливого пути. | Buen viaje. | Boa viagem. | Have a good trip. | Tereho porãke.
