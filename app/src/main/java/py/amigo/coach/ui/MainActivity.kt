@@ -95,8 +95,7 @@ class MainActivity : ComponentActivity() {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val bound = (binder as CoachService.LocalBinder).service
             service = bound
-            if (autoStartPending && prefs.autoStart && hasMic() && !bound.state.value.running) bound.start()
-            autoStartPending = false
+            maybeAutoStart()
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
@@ -105,15 +104,18 @@ class MainActivity : ComponentActivity() {
     }
 
     private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (hasMic()) service?.start()
+        // Without the microphone the service does not start a lesson but says why on the screen.
+        service?.start()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         prefs = Prefs(this)
-        // "Окей Google, открой Амиго" should be enough to begin a lesson.
-        autoStartPending = savedInstanceState == null
+        // "Окей Google, открой Амиго" should be enough to begin a lesson. A rotated screen is not a launch;
+        // a task restored after the system killed the app is.
+        autoStartPending = savedInstanceState == null || !launchedBefore
+        launchedBefore = true
         bindService(Intent(this, CoachService::class.java), connection, Context.BIND_AUTO_CREATE)
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Accent, surface = Card, background = Background)) {
@@ -127,6 +129,21 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** The app was already open in the background and has been launched again. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == Intent.ACTION_MAIN) {
+            autoStartPending = true
+            maybeAutoStart()
+        }
+    }
+
+    private fun maybeAutoStart() {
+        val bound = service ?: return
+        if (autoStartPending && prefs.autoStart && hasMic() && !bound.state.value.running) bound.start()
+        autoStartPending = false
     }
 
     override fun onResume() {
@@ -150,6 +167,11 @@ class MainActivity : ComponentActivity() {
         ) missing.add(Manifest.permission.POST_NOTIFICATIONS)
         if (hasMic()) service?.start()
         if (missing.isNotEmpty()) permissionRequest.launch(missing.toTypedArray())
+    }
+
+    private companion object {
+        /** Lives as long as the process: tells a restored task from a rotated screen. */
+        var launchedBefore = false
     }
 
     /** Opens the phone's screen where offline voices are downloaded. */

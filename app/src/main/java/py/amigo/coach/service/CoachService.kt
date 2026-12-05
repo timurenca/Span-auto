@@ -6,7 +6,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
@@ -119,6 +122,8 @@ class CoachService : Service() {
 
     private enum class Next { CONTINUE, REDO, STOP }
     private enum class PauseReason { USER, SILENCE, FOCUS }
+    private val warnedVoices = HashSet<Lang>()
+    private var speechFailureShown = false
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = MutableStateFlow(UiState())
@@ -313,17 +318,23 @@ class CoachService : Service() {
             update { copy(error = "Не запускается синтез речи. Проверь в настройках телефона раздел «Синтез речи».") }
             return
         }
+        warnedVoices.clear()
+        speechFailureShown = false
+        if (speaker.voiceState(Lang.RU_TTS) in NO_VOICE) {
+            update { copy(error = "На телефоне нет русского голоса, поэтому подсказки не прозвучат. Нажми «Установить голоса» внизу экрана.") }
+        }
         router.acquire(prefs.mic, ::onFocusChange)
-        speaker.attributes = router.playbackAttributes
-        if (!ear.openMic(router.recordSource) && router.headsetMic) {
-            // The headset refused to give us its microphone: fall back to the phone's.
+        if (router.headsetMic && !router.awaitHeadset()) {
+            // The headset did not open its call channel: its microphone is out of reach.
             router.release()
             router.acquire(MicMode.PHONE, ::onFocusChange)
-            speaker.attributes = router.playbackAttributes
-            ear.openMic(router.recordSource)
         }
+        speaker.attributes = router.playbackAttributes
+        if (!ear.openMic(router.recordSource) && router.headsetMic) usePhoneMic()
         update { copy(headsetMic = router.headsetMic) }
+        routeChangedAt = SystemClock.elapsedRealtime()
         startMediaSession()
+        watchHeadphones(true)
         speaker.tone(Tone.START)
 
         var key: Triple<Lang, KindFilter, String?>? = null
@@ -363,6 +374,7 @@ class CoachService : Service() {
                 announce(c, lang)
             }
 
+            if (router.headsetMic && !router.headsetConnected()) usePhoneMic()
             val pick = redo ?: scheduler.next() ?: break@lesson
             redo = null
             val end = when (val raced = race { runCard(c, lang, pick, items) }) {
@@ -389,6 +401,17 @@ class CoachService : Service() {
                 }
             }
         }
+    }
+
+    /** The headset's microphone is gone or never came: go on with the phone's own. */
+    private suspend fun usePhoneMic() {
+        ear.closeMic()
+        router.release()
+        router.acquire(MicMode.PHONE, ::onFocusChange)
+        speaker.attributes = router.playbackAttributes
+        ear.openMic(router.recordSource)
+        routeChangedAt = SystemClock.elapsedRealtime()
+        update { copy(headsetMic = false) }
     }
 
     private suspend fun prepareModels(lang: Lang): Boolean {
@@ -422,12 +445,16 @@ class CoachService : Service() {
         ru("Учим ${lang.ruName}. $what.")
         if (lang.model == null) {
             ru("Для этого языка нет проверки произношения. Слушай и повторяй после сигнала.")
-        } else when (speaker.voiceState(lang.ttsTags)) {
+        } else if (warnedVoices.add(lang)) when (speaker.voiceState(lang.ttsTags)) {
             VoiceState.MISSING, VoiceState.NOT_INSTALLED -> {
                 update { copy(error = "На телефоне не установлен голос для языка «${lang.ruName}». Нажми «Установить голоса» внизу экрана.") }
                 ru("Внимание: на телефоне не установлен голос для этого языка. Открой Амиго и нажми: установить голоса.")
             }
-            else -> Unit
+            VoiceState.NEEDS_NETWORK -> {
+                update { copy(error = "Голос для языка «${lang.ruName}» пока работает только через интернет. Чтобы учиться без сети, нажми «Установить голоса» и скачай его.") }
+                ru("Внимание: голос для этого языка работает только через интернет. Чтобы учиться без сети, открой Амиго и скачай голос.")
+            }
+            VoiceState.OFFLINE -> Unit
         }
     }
 
@@ -581,7 +608,10 @@ class CoachService : Service() {
             }
             Action.STOP -> return Next.STOP
             Action.PAUSE -> {
-                val reason = if (pausedByFocus) PauseReason.FOCUS else PauseReason.USER
+                val byFocus = command.topicId == FOCUS
+                // A short interruption (a timer, a notification) may be over before we get here.
+                if (byFocus && !pausedByFocus) return Next.REDO
+                val reason = if (byFocus) PauseReason.FOCUS else PauseReason.USER
                 return if (pause(c, reason)) Next.REDO else Next.STOP
             }
             Action.SLOWER -> {
@@ -705,7 +735,16 @@ class CoachService : Service() {
 
     private suspend fun ru(text: String) {
         status(Phase.SPEAKING, _state.value.status)
-        speaker.say(text, Lang.RU_TTS, 1.05f)
+        if (!speaker.say(text, Lang.RU_TTS, 1.05f)) speechFailed("русский")
+    }
+
+    /** A lesson of beeps only is worse than an error on the screen. */
+    private fun speechFailed(language: String) {
+        if (speechFailureShown) return
+        speechFailureShown = true
+        if (_state.value.error == null) update {
+            copy(error = "Не получилось произнести фразу ($language). Проверь, что офлайн-голос скачан: кнопка «Установить голоса» внизу экрана.")
+        }
     }
 
     private suspend fun sayTarget(lang: Lang, item: Item, text: String, slow: Boolean = false) {
@@ -715,7 +754,7 @@ class CoachService : Service() {
             // Guaraní has no system voice: use the bundled recording, or a Spanish voice as a rough guide.
             if (!speaker.playAsset("audio/${lang.code}/${item.id}.mp3")) speaker.say(text, Lang.ES.ttsTags, rate)
         } else {
-            speaker.say(text, lang.ttsTags, rate)
+            if (!speaker.say(text, lang.ttsTags, rate)) speechFailed(lang.ruName)
         }
     }
 
@@ -774,9 +813,34 @@ class CoachService : Service() {
             AudioManager.AUDIOFOCUS_LOSS, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (!_state.value.paused) {
                 // A phone call or another player: stop talking and wait quietly.
                 pausedByFocus = true
-                send(Command(Action.PAUSE))
+                send(Command(Action.PAUSE, FOCUS))
             }
-            AudioManager.AUDIOFOCUS_GAIN -> if (pausedByFocus && _state.value.paused) send(Command(Action.RESUME))
+            AudioManager.AUDIOFOCUS_GAIN -> if (pausedByFocus) {
+                if (_state.value.paused) send(Command(Action.RESUME)) else pausedByFocus = false
+            }
+        }
+    }
+
+    /** Headphones unplugged or switched off: do not go on teaching the whole bus through the loudspeaker. */
+    private val headphonesGone = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            // Our own switch to the headset's call channel must not count as "headphones gone".
+            val settled = SystemClock.elapsedRealtime() - routeChangedAt > 3_000
+            if (settled && !_state.value.paused) send(Command(Action.PAUSE))
+        }
+    }
+    private var watchingHeadphones = false
+    private var routeChangedAt = 0L
+
+    private fun watchHeadphones(on: Boolean) {
+        if (on == watchingHeadphones) return
+        try {
+            if (on) ContextCompat.registerReceiver(
+                this, headphonesGone, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED,
+            ) else unregisterReceiver(headphonesGone)
+            watchingHeadphones = on
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "cannot watch the headphones", e)
         }
     }
 
@@ -820,6 +884,7 @@ class CoachService : Service() {
     }
 
     private fun releaseSessionResources() {
+        watchHeadphones(false)
         router.release()
         mediaSession?.let {
             it.isActive = false
@@ -878,6 +943,9 @@ class CoachService : Service() {
             Lang.EN to listOf("Great!", "Perfect!", "Well done!", "Exactly!", "Nice!"),
         )
 
+        /** Marks a pause asked for by the system (a call, another player) rather than by the learner. */
+        private const val FOCUS = "focus"
+        private val NO_VOICE = setOf(VoiceState.MISSING, VoiceState.NOT_INSTALLED)
         private const val HELP = "Команды про текущую фразу говори просто словом. " +
             "Дальше — следующая фраза. Повтори — скажу ещё раз. " +
             "По словам — произнесу медленно, по одному слову. Перевод — напомню по-русски. " +

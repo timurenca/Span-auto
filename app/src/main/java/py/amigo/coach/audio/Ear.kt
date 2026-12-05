@@ -122,14 +122,25 @@ class Ear(context: Context) {
             var lastActivity = start
             var lastTarget = ""
             var lastCommand = ""
+            var filled = 0
+            var lastData = start
             while (true) {
                 coroutineContext.ensureActive()
-                val n = rec.read(buffer, 0, buffer.size)
-                if (n <= 0) {
+                // Non-blocking, so that "stop" is obeyed even when the microphone has stalled.
+                val got = rec.read(buffer, filled, buffer.size - filled, AudioRecord.READ_NON_BLOCKING)
+                val now = SystemClock.elapsedRealtime()
+                if (got < 0 || now - lastData > STALL_MS) {
                     micOk = false
                     break
                 }
-                val now = SystemClock.elapsedRealtime()
+                if (got > 0) lastData = now
+                filled += got
+                if (filled < buffer.size) {
+                    if (got == 0) Thread.sleep(15)
+                    continue
+                }
+                val n = filled
+                filled = 0
                 var chunk = false
                 if (targetRec != null) {
                     if (targetRec.acceptWaveForm(buffer, n)) {
@@ -218,6 +229,7 @@ class Ear(context: Context) {
     companion object {
         const val COMMAND_MODEL = "ru"
         const val SAMPLE_RATE = 16000
+        private const val STALL_MS = 3_000L
         private const val CHUNK = SAMPLE_RATE / 10
         @Suppress("unused") private const val UNK = Evaluator.UNK
     }

@@ -14,6 +14,8 @@ import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
@@ -41,6 +43,9 @@ class Speaker(context: Context) {
     private var tts: TextToSpeech? = null
     private val waiting = ConcurrentHashMap<String, CancellableContinuation<Boolean>>()
     private var counter = 0
+    private val initLock = Mutex()
+
+    private enum class Spoken { YES, NO, ENGINE_DOWN }
 
     var attributes: AudioAttributes = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
@@ -48,7 +53,9 @@ class Speaker(context: Context) {
     var engineName: String = ""
         private set
 
-    suspend fun init(): Boolean = withContext(Dispatchers.Main) {
+    suspend fun init(): Boolean = initLock.withLock { connect() }
+
+    private suspend fun connect(): Boolean = withContext(Dispatchers.Main) {
         if (tts != null) return@withContext true
         val engines = app.packageManager
             .queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)
@@ -128,22 +135,35 @@ class Speaker(context: Context) {
         }
     }
 
-    /** Speaks and returns when the phrase has been played to the end. */
-    suspend fun say(text: String, tags: List<String>, rate: Float = 1f): Boolean = withContext(Dispatchers.Main) {
-        val engine = tts ?: return@withContext false
-        if (text.isBlank()) return@withContext true
+    /** Speaks and returns when the phrase has been played to the end; false if it could not be said. */
+    suspend fun say(text: String, tags: List<String>, rate: Float = 1f): Boolean {
+        if (text.isBlank()) return true
+        return when (speak(text, tags, rate)) {
+            Spoken.YES -> true
+            Spoken.NO -> false
+            Spoken.ENGINE_DOWN -> {
+                // The speech engine was updated or killed by the system: connect to it again, once.
+                shutdown()
+                init() && speak(text, tags, rate) == Spoken.YES
+            }
+        }
+    }
+
+    private suspend fun speak(text: String, tags: List<String>, rate: Float): Spoken = withContext(Dispatchers.Main) {
+        val engine = tts ?: return@withContext Spoken.ENGINE_DOWN
         val voice = pickVoice(engine, tags)
         if (voice != null) {
             engine.voice = voice
         } else {
             val locale = tags.map { Locale.forLanguageTag(it) }
-                .firstOrNull { engine.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE } ?: return@withContext false
+                .firstOrNull { engine.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE } ?: return@withContext Spoken.NO
             engine.language = locale
         }
         engine.setSpeechRate(rate)
         engine.setAudioAttributes(attributes)
         val id = "amigo-${counter++}"
-        withTimeoutOrNull(5_000 + text.length * 300L) {
+        var refused = false
+        val played = withTimeoutOrNull(5_000 + text.length * 300L) {
             suspendCancellableCoroutine { cont ->
                 waiting[id] = cont
                 cont.invokeOnCancellation {
@@ -152,10 +172,16 @@ class Speaker(context: Context) {
                 }
                 if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) {
                     waiting.remove(id)
+                    refused = true
                     if (cont.isActive) cont.resume(false)
                 }
             }
-        } ?: false
+        }
+        when {
+            refused -> Spoken.ENGINE_DOWN
+            played == true -> Spoken.YES
+            else -> Spoken.NO
+        }
     }
 
     /** Plays a recording bundled with the app, e.g. audio/gn/p1a2b3c4d.mp3. Returns false when there is none. */
@@ -213,10 +239,21 @@ class Speaker(context: Context) {
             }
         } ?: return
         try {
-            delay(ms + 80)
+            // After a long silence the output (a Bluetooth one above all) needs time to wake up,
+            // so wait for the sound itself rather than for the clock.
+            withTimeoutOrNull(ms + 1_500) {
+                while (played(track) < pcm.size) delay(20)
+            }
+            delay(60)
         } finally {
             track.release()
         }
+    }
+
+    private fun played(track: AudioTrack): Int = try {
+        track.playbackHeadPosition
+    } catch (e: RuntimeException) {
+        Int.MAX_VALUE
     }
 
     private fun synth(tone: Tone): ShortArray {
