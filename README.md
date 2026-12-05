@@ -90,6 +90,7 @@ Android-приложение для изучения языка в дороге:
 ```
 ./gradlew assembleDebug        # APK: app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest    # тесты
+./gradlew assembleDebug -Pemulator   # то же плюс библиотеки x86_64 для эмулятора
 ```
 
 Речевые модели (~155 МБ) Gradle скачивает сам при первой сборке и сверяет контрольные суммы.

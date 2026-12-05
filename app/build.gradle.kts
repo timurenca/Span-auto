@@ -18,8 +18,9 @@ android {
         versionCode = 1
         versionName = "1.0"
         ndk {
-            // Real phones only; emulator ABIs would add ~20 MB.
+            // Real phones only; the emulator ABI adds ~10 MB: ./gradlew assembleDebug -Pemulator
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            if (project.hasProperty("emulator")) abiFilters += "x86_64"
         }
     }
 
