@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0d1514);--card:light-dark(#fff,#16211f);--ink:light-dark(#10201e,#e7efed);--mut:light-dark(#5b6d6a,#93a6a2);--line:light-dark(#dbe4e2,#26332f);--main:#0b3b3a;--acc:#ff7a2f;--ok:#1f9d6b;--warn:#c0392b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
-header{background:var(--main);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+header{background:var(--main);color:#fff;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:6}
 header h1{font-size:20px;margin:0;flex:1;font-weight:650}
 header small{opacity:.75;font-size:13px}
 main{max-width:760px;margin:0 auto;padding:14px}
@@ -61,106 +61,112 @@ dialog .in{padding:16px;overflow:auto;max-height:86vh}
 pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:10px;max-height:240px;overflow:auto}
 .sw{display:flex;align-items:center;gap:10px;margin:10px 0}
 .sw input{width:22px;height:22px}
+
+.hbtn{background:none;border:0;color:#fff;min-height:44px;padding:6px}.hbtn svg{width:26px;height:26px}
+.hero{width:100%;min-height:150px;font-size:28px;font-weight:700;background:var(--acc);border-color:var(--acc);color:#fff;border-radius:22px;flex-direction:column;gap:6px}
+.hero svg{width:56px;height:56px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.trio button{min-height:56px;font-size:15px;padding:8px 4px}
+.mic{width:100%;min-height:64px;margin-top:14px;background:var(--main);border-color:var(--main);color:#fff;font-size:20px;font-weight:650;border-radius:18px}.mic svg{width:28px;height:28px}
+.c{text-align:center;margin:6px 0 0}
+.wide{width:100%;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.t0{margin-top:0}
+.warn{background:light-dark(#fff2e9,#3a2618);margin-top:0}
+.big-status{font-size:18px;font-weight:600;margin:0 0 6px}
+.sw label{margin:0;color:inherit;font-size:16px}
+nav{grid-template-columns:repeat(3,1fr)!important}
+nav button{position:relative}
+#badge{position:absolute;top:6px;left:calc(50% + 8px);background:var(--warn);color:#fff;border-radius:99px;font-style:normal;font-size:12px;padding:0 6px;line-height:18px}
+.hint details{margin-top:8px}.hint summary{color:var(--acc);font-weight:600;min-height:40px;display:flex;align-items:center}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:40px;padding:4px}
+details>summary{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Подсказчик</h1><small id="st">загрузка…</small></header>
+<header><h1>Подсказчик</h1><small id="st"></small><button id="b-gear" class="hbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></header>
 <main>
 <section id="v-rec">
-  <div class="card" id="today" hidden style="margin-top:0"></div>
-  <div class="btns">
-    <button class="big pri" id="b-live">Живая камера</button>
-    <button class="big dark" id="b-shot">Сфотографировать</button>
-    <button class="big" id="b-gal">Фото из галереи<br>(и с очков)</button>
-    <button class="big" id="b-vid">Видео из галереи</button>
+  <div id="setup" class="card warn" hidden><b>Таблица не подключена.</b> <a href="#" id="go-set">Подключить</a></div>
+  <button class="hero" id="b-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Кто это?</button>
+  <div class="trio">
+    <button id="b-shot">Фото</button>
+    <button id="b-gal">Из галереи</button>
+    <button id="b-vrec">Видео зала</button>
   </div>
-  <div class="row"><button id="b-vrec">Снять видео-обзор (вечеринка, встреча)</button></div>
-  <div class="row"><button id="b-mic">Сказать команду</button></div>
   <input type="file" id="f-shot" accept="image/*" capture="environment" hidden>
-  <input type="file" id="f-gal" accept="image/*" multiple hidden>
-  <input type="file" id="f-vid" accept="video/*" hidden>
+  <input type="file" id="f-gal" accept="image/*,video/*" multiple hidden>
   <input type="file" id="f-vrec" accept="video/*" capture="environment" hidden>
   <div id="live" class="stage" hidden>
     <video id="vid" playsinline muted></video>
     <canvas class="ov" id="ov"></canvas>
-    <div class="bar"><button id="b-flip">Сменить камеру</button><button id="b-grab">Запомнить кадр</button><button id="b-stop">Стоп</button></div>
+    <div class="bar"><button id="b-flip">Камера</button><button id="b-grab">Снимок</button><button id="b-stop">Закрыть</button></div>
   </div>
   <div class="prog" id="prog" hidden><i></i></div>
   <div id="out"></div>
-  <p class="mut" id="tip">Наведите камеру на человека, медленно проведите телефоном по залу или снимите видео-обзор. Приложение покажет и назовёт всех знакомых. Если человек незнакомый приложению, нажмите «Кто это?» и выберите его из таблицы. В следующий раз оно само подскажет, кто это.</p>
+  <p class="mut" id="tip">Наведите камеру на человека. Если приложение его ещё не знает, нажмите «Кто это?» под лицом и выберите имя. В следующий раз оно само скажет, кто это.</p>
+  <button class="mic" id="b-mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Сказать</span></button>
+  <p class="mut c">Например: «Завтра в 10 почистить кондиционер у Карлоса»</p>
+  <div class="card" id="today"></div>
 </section>
 
 <section id="v-ppl" hidden>
-  <input type="search" id="q" placeholder="Поиск: имя, фамилия, работа, район…">
-  <div class="row"><button id="b-new">+ Новый человек</button></div>
-  <div class="card list" id="ppl"></div>
+  <input type="search" id="q" placeholder="Найти: имя, работа, район">
+  <div class="list card" id="ppl"></div>
+  <button class="wide" id="b-new">+ Новый человек</button>
 </section>
 
 <section id="v-pln" hidden>
-  <div class="row" style="margin-top:0"><button class="pri" id="b-mic2">Сказать команду</button></div>
-  <p class="mut">Например: «Завтра в 10 съездить к Карлосу почистить кондиционер» или «Напоминай Карлосу каждые полгода чистку кондиционера».</p>
-  <h2>Напоминания</h2>
+  <button class="mic" id="b-mic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Сказать</span></button>
+  <p class="mut c">«В пятницу в 9 привезти хлор Карлосу» или «Напоминай Ане каждые полгода чистку кондиционера»</p>
+  <h2>Кому написать</h2>
   <div class="card list" id="rems"></div>
-  <div class="row"><button id="b-addrem">+ Напоминание</button></div>
   <h2>План</h2>
   <div class="card list" id="plan"></div>
-  <div class="row"><button id="b-addplan">+ В план вручную</button></div>
+  <div class="two"><button id="b-addplan">+ Дело</button><button id="b-addrem">+ Напоминание</button></div>
 </section>
 
 <section id="v-set" hidden>
   <div class="card">
-    <h2 style="margin-top:0">Google Таблица</h2>
-    <label for="s-url">Ссылка веб-приложения (…/exec)</label>
-    <input type="url" id="s-url" placeholder="https://script.google.com/macros/s/…/exec">
-    <label for="s-key">Секретный ключ</label>
-    <input type="text" id="s-key" autocomplete="off">
-    <div class="row"><button class="pri" id="b-sync">Обновить сейчас</button><button id="b-xlsx">Загрузить Excel-файл</button></div>
-    <input type="file" id="f-xlsx" accept=".xlsx,.xls,.csv" hidden>
+    <h2 class="t0">Таблица</h2>
+    <p id="conn" class="big-status"></p>
+    <label for="s-url">Ссылка подключения</label>
+    <input type="url" id="s-url" placeholder="Вставьте ссылку, которую прислал Claude">
+    <input type="hidden" id="s-key">
+    <div class="two"><button class="pri" id="b-sync">Подключить / обновить</button></div>
     <p class="mut" id="s-info"></p>
-    <details><summary>Как подключить Google Таблицу (5 минут, один раз)</summary>
-      <ol class="mut">
-        <li>Нажмите «Копировать код» ниже. Секретный ключ впишется сам.</li>
-        <li>Откройте на компьютере Google Таблицу «Знакомства и связи (Подсказчик)» → меню «Расширения» → «Apps Script».</li>
-        <li>Удалите всё, что там есть, и вставьте код.</li>
-        <li>Слева «Сервисы» (+) → «People API» → «Добавить». Это для Google Контактов.</li>
-        <li>Вверху выберите функцию «setup» → «Выполнить» → разрешите доступ (это ваш собственный скрипт, Google покажет предупреждение: «Дополнительно» → «Перейти»).</li>
-        <li>«Развернуть» → «Новое развертывание» → шестерёнка → «Веб-приложение». Выполнять как «Я», доступ «Все». «Развернуть».</li>
-        <li>Скопируйте ссылку, которая заканчивается на /exec, вставьте выше и нажмите «Обновить сейчас». На телефоне вставьте ту же ссылку и тот же ключ.</li>
-      </ol>
-      <button id="b-copy">Копировать код</button>
-      <pre id="code">загрузка…</pre>
-    </details>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">Подсказки</h2>
-    <div class="sw"><input type="checkbox" id="s-voice"><label for="s-voice" style="margin:0;color:inherit">Говорить подсказку голосом (в наушник или очки)</label></div>
-    <div class="row"><button id="b-notif">Включить уведомления</button></div>
-    <label for="s-tpl">Сообщение клиенту для кнопки «Написать» ({имя}, {что})</label>
-    <textarea id="s-tpl" rows="3"></textarea>
+    <h2 class="t0">Подсказки</h2>
+    <div class="sw"><input type="checkbox" id="s-voice"><label for="s-voice">Говорить вслух</label></div>
+    <button class="wide" id="b-notif">Включить уведомления</button>
+  </div>
+  <details class="card"><summary><b>Дополнительно</b></summary>
     <label for="s-thr">Строгость узнавания: <b id="thr-v"></b></label>
     <input type="range" id="s-thr" min="0.35" max="0.65" step="0.01" style="width:100%">
-    <p class="mut">Левее: реже ошибается, но реже узнаёт. Правее: узнаёт чаще, но может спутать похожих.</p>
-  </div>
-  <div class="card">
-    <h2 style="margin-top:0">Лица и приватность</h2>
-    <p class="mut">«Отпечатки» лиц, по которым идёт узнавание, хранятся только в этом телефоне и никуда не отправляются. Резервную копию можно сохранить файлом.</p>
-    <div class="sw"><input type="checkbox" id="s-photo"><label for="s-photo" style="margin:0;color:inherit">Первое фото человека ставить в его Google Контакт (видно при звонке)</label></div>
-    <p id="s-faces"></p>
-    <div class="row"><button id="b-exp">Сохранить копию лиц</button><button id="b-imp">Восстановить из копии</button></div>
+    <p class="mut">Левее: реже ошибается. Правее: чаще узнаёт, но может спутать похожих.</p>
+    <label for="s-tpl">Текст для кнопки «Написать» ({имя} подставится само)</label>
+    <textarea id="s-tpl" rows="3"></textarea>
+    <div class="sw"><input type="checkbox" id="s-photo"><label for="s-photo">Ставить фото человека в контакты телефона</label></div>
+    <p class="mut">Лица для узнавания хранятся только в этом телефоне. <span id="s-faces"></span></p>
+    <div class="two"><button id="b-exp">Копия лиц</button><button id="b-imp">Восстановить</button></div>
     <input type="file" id="f-imp" accept=".json,application/json" hidden>
-    <div class="row"><button class="danger" id="b-wipe">Удалить все лица</button></div>
-  </div>
-  <div class="row"><button id="b-inst" hidden class="pri">Установить на телефон</button></div>
-  <p class="mut">Версия <span id="ver"></span></p>
+    <div class="two"><button id="b-xlsx">Загрузить Excel</button><button class="danger" id="b-wipe">Удалить все лица</button></div>
+    <input type="file" id="f-xlsx" accept=".xlsx,.xls,.csv" hidden>
+    <details><summary>Установка скрипта в таблицу (делает Claude)</summary>
+      <button id="b-copy">Копировать код</button>
+      <pre id="code"></pre>
+    </details>
+    <p class="mut">Версия <span id="ver"></span></p>
+  </details>
+  <button class="wide pri" id="b-inst" hidden>Установить на телефон</button>
 </section>
 </main>
 
 <nav>
-  <button data-v="rec" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Узнать</button>
+  <button data-v="rec" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
   <button data-v="ppl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.5 3.5 5.2"/></svg>Люди</button>
-  <button data-v="pln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>План</button>
-  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Настройки</button>
+  <button data-v="pln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>План<i id="badge" hidden></i></button>
 </nav>
 
 <dialog id="dlg"><div class="in" id="dlg-in"></div></dialog>

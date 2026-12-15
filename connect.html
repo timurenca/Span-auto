@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Подключить Подсказчик</title>
+<style>body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#0b3b3a;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}
+a{display:block;background:#ff7a2f;color:#fff;text-decoration:none;font-weight:700;font-size:22px;padding:22px;border-radius:18px;margin:14px 0}a.s{background:transparent;border:2px solid #fff;font-size:18px;padding:16px}</style></head>
+<body><div><h1>Подсказчик</h1><p>Нажмите, чтобы подключить вашу таблицу.</p>
+<a id="app" href="#">Открыть в приложении</a><a class="s" id="web" href="#">Открыть здесь, в браузере</a></div>
+<script>{const h=location.hash.slice(1);document.getElementById('app').href='intent://connect?'+h+'#Intent;scheme=podskazchik;package=com.timur.podskazchik;end';document.getElementById('web').href='./#'+h;}</script>
+</body></html>

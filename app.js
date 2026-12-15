@@ -1,6 +1,6 @@
 'use strict';
 {
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\(.*?\)/g, ' ').replace(/[^a-zа-я0-9ñáéíóúü ]/gi, ' ').replace(/\s+/g, ' ').trim();
@@ -55,6 +55,7 @@ if (NATIVE) {
     const a = e.target.closest('a[href^="http"]'); if (!a) return;
     e.preventDefault(); location.href = a.href;
   }, true);
+  try { PL.App.addListener('appUrlOpen', d => applyConnect(d.url)); PL.App.getLaunchUrl().then(d => d && d.url && applyConnect(d.url)); } catch {}
   try { PL.App.addListener('appStateChange', s => { if (s.isActive) { sync(false); notifyDue(); } }); } catch {}
 }
 
@@ -159,6 +160,9 @@ async function flushOutbox() {
   }
 }
 function showSyncInfo() {
+  const ok = S.settings.url && S.settings.key;
+  $('#setup').hidden = !!ok;
+  $('#conn').textContent = ok ? (S.synced ? 'Подключено. Обновлено ' + new Date(S.synced).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Ссылка есть, нажмите «Подключить»') : 'Не подключено';
   const p = [];
   p.push(S.synced ? 'Обновлено: ' + new Date(S.synced).toLocaleString('ru-RU') : 'Таблица ещё не загружалась');
   p.push('Людей: ' + contacts.length + ', работ: ' + jobs.length);
@@ -243,35 +247,36 @@ function renderResults(canvas) {
 function hintCard(c, r) {
   const o = c.o, js = jobsOf(c).sort((a, b) => parseDate(F(b, 'Дата')) - parseDate(F(a, 'Дата'))), ns = needsOf(c);
   const asks = [F(o, 'О чём спросить'), ...js.map(j => F(j, 'О чём спросить'))].filter(Boolean);
-  const chips = [F(o, 'Происхождение'), F(o, 'Профессия'), F(o, 'Город'), F(o, 'Отношения')].filter(Boolean);
-  if (/^да/i.test(F(o, 'Мой клиент'))) chips.unshift('мой клиент');
+  const sub = [F(o, 'Происхождение'), F(o, 'Профессия')].filter(Boolean).join(' · ');
   const need = [F(o, 'Что нужно ему'), ...ns.filter(n => /нужно/i.test(F(n, 'Тип')) && !/закрыт|готов|сделан/i.test(F(n, 'Статус'))).map(n => F(n, 'Что'))].filter(Boolean);
   const give = [F(o, 'Чем полезен'), ...ns.filter(n => /может/i.test(F(n, 'Тип'))).map(n => F(n, 'Что'))].filter(Boolean);
-  const tel = F(o, 'Телефон'), telD = tel.replace(/[^\d+]/g, '');
-  const conf = r ? `<span class="chip ${r.d < S.settings.thr - 0.08 ? '' : 'o'}">${r.d < S.settings.thr - 0.08 ? 'узнал уверенно' : 'похоже, проверьте'}</span>` : '';
-  let h = `<div class="card hint">${r ? `<div class="face" style="padding-top:0"><img src="${r.thumb}" alt=""><div class="t">` : '<div><div>'}
-    <p class="who">${esc(c.first || c.last)}</p><p class="full">${esc(c.full)}${c.no ? ' · №' + esc(c.no) : ''}</p></div></div>
-    <div class="chips">${conf}${chips.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+  const tel = F(o, 'Телефон'), telD = tel.replace(/[^\d]/g, '');
+  const unsure = r && r.d > S.settings.thr - 0.08;
   const avoid = F(o, 'Каких тем избегать'), talk = F(o, 'О чём можно говорить');
+  const img = r ? r.thumb : (faces.find(f => f.cid === c.id) || {}).thumb;
+  let h = `<div class="card hint"><div class="face" style="padding-top:0">${img ? `<img src="${img}" alt="">` : ''}<div class="t">
+    <p class="who">${esc(c.first || c.last)}</p><p class="full">${esc(c.full)}</p>${sub ? `<div class="mut">${esc(sub)}</div>` : ''}${unsure ? '<div class="chip o">похоже, проверьте</div>' : ''}</div></div>`;
   if (avoid) h += `<div class="ask" style="background:light-dark(#fde8e6,#3d1c19)">Осторожно: ${esc(avoid)}</div>`;
   if (asks.length) h += `<div class="ask">Спросите: ${esc(asks[0])}</div>`;
-  if (talk) h += `<div class="mut">Можно поговорить: ${esc(talk)}</div>`;
   h += '<dl>';
-  if (js.length) h += `<dt>Что мы делали</dt>${js.slice(0, 4).map(j => `<dd>${esc(F(j, 'Дата'))} · ${esc(F(j, 'Что делали'))}${F(j, 'Адрес') ? ' (' + esc(F(j, 'Адрес')) + ')' : ''}${F(j, 'Следующее') ? ' · следующее: ' + esc(F(j, 'Следующее')) : ''}</dd>`).join('')}`;
-  if (need.length) h += `<dt>Что ему нужно</dt>${need.map(x => `<dd>${esc(x)}</dd>`).join('')}`;
+  if (js.length) h += `<dt>Что вы делали</dt>${js.slice(0, 2).map(j => `<dd>${esc(F(j, 'Что делали'))} <span class="mut">${esc(F(j, 'Дата'))}</span></dd>`).join('')}`;
+  if (need.length) h += `<dt>Ему нужно</dt><dd>${esc(need[0])}</dd>`;
+  if (talk) h += `<dt>Можно поговорить</dt><dd>${esc(talk.replace(/^По новостям:\s*/, ''))}</dd>`;
+  h += '</dl><details><summary>Подробнее</summary><dl>';
+  const rs = remsOf(c), pl = planOf(c).filter(x => !/сделан|готов|отмен/i.test(F(x, 'Статус')));
+  if (js.length > 2) h += `<dt>Ещё работы</dt>${js.slice(2, 6).map(j => `<dd>${esc(F(j, 'Дата'))} · ${esc(F(j, 'Что делали'))}</dd>`).join('')}`;
+  if (rs.length) h += `<dt>Напоминания</dt>${rs.map(x => { const ri = remInfo(x); return `<dd>${esc(F(x, 'Что'))}: ${ri.next ? esc(fmtD(ri.next)) : ''}${F(x, 'Что привезти') ? ' · привезти: ' + esc(F(x, 'Что привезти')) : ''}</dd>`; }).join('')}`;
+  if (pl.length) h += `<dt>В плане</dt>${pl.slice(0, 3).map(x => `<dd>${esc(F(x, 'Дата'))} ${esc(F(x, 'Время'))} · ${esc(F(x, 'Что сделать'))}</dd>`).join('')}`;
+  if (need.length > 1) h += `<dt>Ещё нужно</dt>${need.slice(1).map(x => `<dd>${esc(x)}</dd>`).join('')}`;
   if (give.length) h += `<dt>Чем может помочь</dt>${give.map(x => `<dd>${esc(x)}</dd>`).join('')}`;
   if (asks.length > 1) h += `<dt>Ещё можно спросить</dt>${asks.slice(1, 4).map(x => `<dd>${esc(x)}</dd>`).join('')}`;
-  const pl = planOf(c).filter(x => !/сделан|готов|отмен/i.test(F(x, 'Статус')));
-  const rs = remsOf(c);
-  if (rs.length) h += `<dt>Напоминания</dt>${rs.map(x => { const ri = remInfo(x); return `<dd>${esc(F(x, 'Что'))}: ${ri.next ? esc(fmtD(ri.next)) + ' (' + esc(leftTxt(ri.left)) + ')' : ''}${F(x, 'Что привезти') ? ' · привезти: ' + esc(F(x, 'Что привезти')) : ''}</dd>`; }).join('')}`;
-  if (pl.length) h += `<dt>В плане</dt>${pl.slice(0, 3).map(x => `<dd>${esc(F(x, 'Дата'))} ${esc(F(x, 'Время'))} · ${esc(F(x, 'Что сделать'))}</dd>`).join('')}`;
-  [['Адрес', 'Адрес'], ['Следующий шаг', 'Следующий шаг'], ['Как узнать', 'Приметы'], ['Кого знает', 'Его связи'], ['Как познакомились', 'Как познакомились'], ['Заметки', 'Заметки'], ['Справка из интернета', 'Справка из интернета']]
-    .forEach(([k, t]) => { const v = F(o, k); if (v) h += `<dt>${t}</dt><dd>${esc(v)}</dd>`; });
-  if (tel) h += `<dt>Телефон</dt><dd>${esc(tel)}${telD.length > 6 ? ` · <a href="https://wa.me/${esc(telD.replace('+', ''))}">WhatsApp</a>` : ''}</dd>`;
-  h += '</dl><div class="row">';
-  if (r) h += `<button data-wrong="${results.indexOf(r)}">Это не ${esc(c.first || 'он')}</button>`;
-  h += `<button data-say="${esc(c.id)}">Сказать вслух</button><button data-plan="${esc(c.id)}">+ В план</button><button data-rem="${esc(c.id)}">+ Напоминание</button>${c.no && !c.local ? `<button data-web="${esc(c.no)}">Найти в интернете</button>` : ''}<button data-job="${esc(c.id)}">+ Работа / заметка</button></div></div>`;
-  return h;
+  [['Адрес', 'Адрес'], ['Город', 'Район'], ['Отношения', 'Отношения'], ['Следующий шаг', 'Следующий шаг'], ['Как узнать', 'Приметы'], ['Кого знает', 'Его связи'], ['Как познакомились', 'Как познакомились'], ['Заметки', 'Заметки'], ['Справка из интернета', 'Из интернета']]
+    .forEach(([k, t]) => { const v = F(o, k); if (v) h += `<dt>${t}</dt><dd style="white-space:pre-line">${esc(v)}</dd>`; });
+  if (tel) h += `<dt>Телефон</dt><dd>${esc(tel)}</dd>`;
+  h += `</dl><div class="two"><button data-rem="${esc(c.id)}">+ Напоминание</button>${c.no && !c.local ? `<button data-web="${esc(c.no)}">Найти в интернете</button>` : ''}<button data-say="${esc(c.id)}">Сказать вслух</button></div></details>`;
+  h += `<div class="two">${telD.length > 6 ? `<a class="btn" href="https://wa.me/${esc(telD)}">WhatsApp</a>` : ''}<button data-job="${esc(c.id)}">+ Заметка</button><button data-plan="${esc(c.id)}">+ В план</button></div>`;
+  if (r) h += `<div class="c"><button class="lnk" data-wrong="${results.indexOf(r)}">Это не ${esc(c.first || 'он')}</button></div>`;
+  return h + '</div>';
 }
 function voiceText(c) {
   const o = c.o, js = jobsOf(c).sort((a, b) => parseDate(F(b, 'Дата')) - parseDate(F(a, 'Дата')));
@@ -552,10 +557,10 @@ function listen() {
   if (!SR) { toast('Распознавание речи недоступно в этом браузере. Откройте в Chrome.'); return; }
   if (recog) { recog.stop(); return; }
   recog = new SR(); recog.lang = 'ru-RU'; recog.interimResults = false; recog.maxAlternatives = 1;
-  const b = $('#b-mic'); b.textContent = 'Слушаю… (нажмите, чтобы остановить)';
+  const b = $('#b-mic span'), b2 = $('#b-mic2 span'); b.textContent = b2.textContent = 'Слушаю…';
   recog.onresult = e => handleCommand(e.results[0][0].transcript);
   recog.onerror = e => toast('Не расслышал: ' + e.error);
-  recog.onend = () => { recog = null; b.textContent = 'Сказать команду'; };
+  recog.onend = () => { recog = null; b.textContent = b2.textContent = 'Сказать'; };
   recog.start();
 }
 function handleCommand(text) {
@@ -676,11 +681,11 @@ function remToPlan(i) {
 function renderToday() {
   const el = $('#today'); if (!el) return;
   const td = fmtD(new Date());
-  const pl = plan.filter(x => F(x, 'Дата') === td && !/сделан|готов|отмен/i.test(F(x, 'Статус')));
+  const pl = plan.filter(x => F(x, 'Дата') === td && !/сделан|готов|отмен/i.test(F(x, 'Статус'))).sort((a, b) => F(a, 'Время').localeCompare(F(b, 'Время')));
   const due = rems.filter(x => { const r = remInfo(x); return !r.off && r.due && !/пример/i.test(Object.values(x).join(' ')); });
-  if (!pl.length && !due.length) { el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = `<b>Сегодня</b>${pl.map(x => `<div>${esc(F(x, 'Время'))} ${esc(F(x, 'Что сделать'))}${F(x, 'Кого') ? ' · ' + esc(F(x, 'Кого')) : ''}</div>`).join('')}${due.length ? `<div>Пора написать клиентам: ${due.length}. <a href="#" id="go-plan">Открыть</a></div>` : ''}`;
+  const bd = $('#badge'); bd.hidden = !due.length; bd.textContent = due.length;
+  el.innerHTML = `<b>Сегодня</b>` + (pl.length ? pl.map(x => `<div class="face"><div class="t"><b>${esc(F(x, 'Время') || '—')}</b> ${esc(F(x, 'Что сделать'))}<div class="mut">${esc([F(x, 'Кого'), F(x, 'Адрес')].filter(Boolean).join(' · '))}</div></div></div>`).join('') : '<div class="mut">Дел на сегодня нет.</div>')
+    + (due.length ? `<div class="ask" style="margin-bottom:0"><a href="#" id="go-plan">Пора написать клиентам: ${due.length}</a></div>` : '');
   const g = $('#go-plan'); if (g) g.onclick = e => { e.preventDefault(); show('pln'); };
 }
 /* ---------- backup ---------- */
@@ -699,7 +704,7 @@ async function importFaces(file) {
 
 /* ---------- UI wiring ---------- */
 function show(v) {
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === v));
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === v)); scrollTo(0, 0);
   if (v === 'pln') renderPlan();
   ['rec', 'ppl', 'pln', 'set'].forEach(x => { $('#v-' + x).hidden = x !== v; });
   if (v !== 'rec') stopLive();
@@ -707,12 +712,11 @@ function show(v) {
 document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); };
 $('#b-live').onclick = startLive; $('#b-stop').onclick = stopLive; $('#b-grab').onclick = grabFrame;
 $('#b-flip').onclick = () => { facing = facing === 'environment' ? 'user' : 'environment'; stopLive(); startLive(); };
-$('#b-shot').onclick = () => $('#f-shot').click(); $('#b-gal').onclick = () => $('#f-gal').click(); $('#b-vid').onclick = () => $('#f-vid').click();
+$('#b-shot').onclick = () => $('#f-shot').click(); $('#b-gal').onclick = () => $('#f-gal').click();
 $('#f-shot').onchange = e => { if (e.target.files.length) handleImages([...e.target.files]); e.target.value = ''; };
-$('#f-gal').onchange = e => { if (e.target.files.length) handleImages([...e.target.files]); e.target.value = ''; };
+$('#f-gal').onchange = e => { const fs = [...e.target.files], v = fs.find(f => f.type.startsWith('video')); if (v) handleVideo(v); else if (fs.length) handleImages(fs); e.target.value = ''; };
 $('#b-vrec').onclick = () => $('#f-vrec').click();
 $('#f-vrec').onchange = e => { if (e.target.files[0]) handleVideo(e.target.files[0]); e.target.value = ''; };
-$('#f-vid').onchange = e => { if (e.target.files[0]) handleVideo(e.target.files[0]); e.target.value = ''; };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-teach],[data-wrong],[data-say],[data-job],[data-open],[data-delf],[data-plan],[data-web],[data-done],[data-cphoto],[data-rem],[data-rplan],[data-rdone]'); if (!t) return;
   if (t.dataset.rem) return remForm({ cid: t.dataset.rem });
@@ -734,12 +738,13 @@ $('#b-mic').onclick = listen; $('#b-mic2').onclick = listen; $('#b-addplan').onc
 $('#s-tpl').onchange = e => { S.settings.tpl = e.target.value; save(); };
 $('#b-notif').onclick = () => { if (NATIVE) { scheduleNative().then(() => toast('Уведомления включены')); return; } try { Notification.requestPermission().then(r => toast(r === 'granted' ? 'Уведомления включены' : 'Уведомления не разрешены')); } catch { toast('Уведомления недоступны'); } };
 $('#b-new').onclick = () => newPersonForm('', null, id => openPerson(id));
-$('#s-url').onchange = e => { S.settings.url = e.target.value.trim(); save(); };
-$('#s-key').onchange = e => { S.settings.key = e.target.value.trim(); save(); };
+$('#s-url').onchange = e => { setLink(e.target.value); save(); };
 $('#s-photo').onchange = e => { S.settings.photo = e.target.checked; save(); };
 $('#s-voice').onchange = e => { S.settings.voice = e.target.checked; save(); };
 $('#s-thr').oninput = e => { S.settings.thr = +e.target.value; $('#thr-v').textContent = S.settings.thr.toFixed(2); save(); };
-$('#b-sync').onclick = () => { S.settings.url = $('#s-url').value.trim(); S.settings.key = $('#s-key').value.trim(); save().then(() => sync(true)); };
+$('#b-sync').onclick = () => { setLink($('#s-url').value); save().then(() => sync(true)); };
+$('#b-gear').onclick = () => show('set');
+$('#go-set').onclick = e => { e.preventDefault(); show('set'); };
 $('#b-xlsx').onclick = () => $('#f-xlsx').click();
 $('#f-xlsx').onchange = e => { if (e.target.files[0]) importXlsx(e.target.files[0]).catch(err => toast('Ошибка: ' + err.message)); e.target.value = ''; };
 $('#b-exp').onclick = exportFaces; $('#b-imp').onclick = () => $('#f-imp').click();
@@ -753,6 +758,20 @@ function codeWithKey() {
 let codeText = '';
 $('#b-copy').onclick = () => { const t = codeWithKey(); $('#code').textContent = t; navigator.clipboard.writeText(t).then(() => toast('Код скопирован, ключ уже вписан'), () => toast('Выделите код вручную')); };
 $('#s-url').addEventListener('change', () => { if (S.settings.url && S.settings.key) sync(true); });
+function applyConnect(url) {
+  const m = String(url || '').match(/[?#&]u=([^&#]+)[^#]*?[&]k=([^&#]+)/) || String(url || '').match(/[?#&]k=([^&#]+)[^#]*?[&]u=([^&#]+)/);
+  if (!m) return false;
+  const u = decodeURIComponent(/[?#&]u=([^&#]+)/.exec(url)[1]), k = decodeURIComponent(/[?#&]k=([^&#]+)/.exec(url)[1]);
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) return false;
+  S.settings.url = u; S.settings.key = k; $('#s-url').value = u + '?key=' + k;
+  save().then(() => sync(true)); toast('Таблица подключена'); return true;
+}
+function setLink(v) {
+  v = String(v || '').trim(); const m = v.match(/[?&]key=([^&#]+)/);
+  if (m) S.settings.key = decodeURIComponent(m[1]);
+  S.settings.url = v.replace(/[?&]key=[^&#]+/, '').replace(/\?$/, '');
+  $('#s-url').value = S.settings.url && S.settings.key ? S.settings.url + '?key=' + S.settings.key : S.settings.url;
+}
 let instEv; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; if (!NATIVE) $('#b-inst').hidden = false; });
 $('#b-inst').onclick = () => instEv && instEv.prompt();
 addEventListener('online', () => sync(false));
@@ -764,8 +783,9 @@ $('#ver').textContent = VERSION;
     const saved = await kvGet('state'); if (saved) S = { ...S, ...saved, settings: { ...S.settings, ...saved.settings } };
     faces = await facesAll();
   } catch (e) { toast('Хранилище недоступно: ' + e.message, 5000); }
-  rebuild(); renderPeople(); showSyncInfo();
-  $('#s-url').value = S.settings.url; $('#s-key').value = S.settings.key; $('#s-tpl').value = S.settings.tpl; $('#s-voice').checked = S.settings.voice; $('#s-photo').checked = S.settings.photo;
+  rebuild(); renderPeople(); showSyncInfo(); $('#tip').hidden = faces.length > 2;
+  if (/[#&]k=/.test(location.hash) && applyConnect(location.hash)) history.replaceState(null, '', location.pathname);
+  $('#s-url').value = S.settings.url ? S.settings.url + (S.settings.key ? '?key=' + S.settings.key : '') : ''; $('#s-tpl').value = S.settings.tpl; $('#s-voice').checked = S.settings.voice; $('#s-photo').checked = S.settings.photo;
   $('#s-thr').value = S.settings.thr; $('#thr-v').textContent = (+S.settings.thr).toFixed(2);
   st(contacts.length ? contacts.length + ' чел.' : 'нет данных');
   fetch('apps-script.gs').then(r => r.text()).then(t => { codeText = t; $('#code').textContent = S.settings.key ? t.replace('ПОМЕНЯЙТЕ-ЭТОТ-КЛЮЧ', S.settings.key) : t; }).catch(() => {});
@@ -774,6 +794,6 @@ $('#ver').textContent = VERSION;
   if (!S.synced || Date.now() - S.synced > 3 * 3600e3) sync(false);
   loadModels().catch(e => st('модели не загрузились'));
   renderPlan(); notifyDue();
-  if (!contacts.length) show('set');
+
 })();
 }
