@@ -639,7 +639,7 @@ function notifyDue() {
   const txt = due.slice(0, 3).map(x => F(x, 'Клиент') + ': ' + F(x, 'Что')).join('; ');
   toast('Пора написать: ' + txt, 5000);
   if (NATIVE) return;
-  try { if (Notification.permission === 'granted') navigator.serviceWorker.ready.then(r => r.showNotification('Подсказчик: пора написать клиентам', { body: txt, icon: 'icon-192.png', tag: 'due' })); } catch {}
+  try { if (Notification.permission === 'granted') navigator.serviceWorker.ready.then(r => r.showNotification('Клиенты: пора написать клиентам', { body: txt, icon: 'icon-192.png', tag: 'due' })); } catch {}
 }
 function remForm(p) {
   const c = p.cid ? byId(p.cid) : null;

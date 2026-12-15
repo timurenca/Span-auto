@@ -1,6 +1,6 @@
 {
   "appId": "com.timur.podskazchik",
-  "appName": "Подсказчик",
+  "appName": "Клиенты",
   "webDir": "web",
   "android": { "allowMixedContent": false },
   "plugins": {
