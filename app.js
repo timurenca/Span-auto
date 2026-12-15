@@ -1,11 +1,62 @@
 'use strict';
 {
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\(.*?\)/g, ' ').replace(/[^a-zа-я0-9ñáéíóúü ]/gi, ' ').replace(/\s+/g, ' ').trim();
 const toast = (m, ms = 2600) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), ms); };
 const st = m => { $('#st').textContent = m; };
+
+/* ---------- native Android (Capacitor) ---------- */
+const CAP = window.Capacitor, NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const PL = NATIVE ? CAP.Plugins : {};
+const hashId = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 2000000000; };
+async function scheduleNative() {
+  if (!NATIVE || !PL.LocalNotifications) return;
+  const LN = PL.LocalNotifications;
+  try {
+    const perm = await LN.checkPermissions(); if (perm.display !== 'granted') { const r = await LN.requestPermissions(); if (r.display !== 'granted') return; }
+    const pend = await LN.getPending(); if (pend.notifications.length) await LN.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) });
+    const now = Date.now(), list = [];
+    for (const x of rems) {
+      const ri = remInfo(x); if (ri.off || !ri.next || /пример/i.test(Object.values(x).join(' '))) continue;
+      let at = new Date(ri.next); at.setDate(at.getDate() - ri.before); at.setHours(9, 0, 0, 0);
+      if (at.getTime() < now) { at = new Date(); at.setDate(at.getDate() + 1); at.setHours(9, 0, 0, 0); }
+      const bring = F(x, 'Что привезти');
+      list.push({ id: hashId('r' + F(x, 'Клиент') + F(x, 'Что')), title: 'Пора написать: ' + F(x, 'Клиент'), body: F(x, 'Что') + ' — ' + fmtD(ri.next) + (bring ? '. Привезти: ' + bring : ''), schedule: { at, allowWhileIdle: true } });
+    }
+    for (const x of plan) {
+      if (/сделан|готов|отмен|пример/i.test(F(x, 'Статус') + Object.values(x).join(' '))) continue;
+      const d = parseDate(F(x, 'Дата')); if (!d) continue;
+      const tm = F(x, 'Время').match(/(\d{1,2})[:.](\d{2})/), at = new Date(d);
+      if (tm) { at.setHours(+tm[1], +tm[2], 0, 0); at.setTime(at.getTime() - 3600e3); } else at.setHours(8, 0, 0, 0);
+      if (at.getTime() < now) continue;
+      list.push({ id: hashId('p' + F(x, 'Дата') + F(x, 'Время') + F(x, 'Что сделать')), title: (tm ? F(x, 'Время') + ' ' : 'Сегодня: ') + F(x, 'Что сделать'), body: [F(x, 'Кого'), F(x, 'Адрес')].filter(Boolean).join(' · '), schedule: { at, allowWhileIdle: true } });
+    }
+    if (list.length) await LN.schedule({ notifications: list.slice(0, 60) });
+  } catch (e) { console.warn('notifications', e); }
+}
+async function nativeListen() {
+  const SR = PL.SpeechRecognition;
+  try {
+    const p = await SR.requestPermissions(); if (p.speechRecognition && p.speechRecognition !== 'granted') { toast('Нет доступа к микрофону'); return; }
+    const r = await SR.start({ language: 'ru-RU', maxResults: 1, prompt: 'Скажите команду', partialResults: false, popup: true });
+    const t = r && r.matches && r.matches[0]; if (t) handleCommand(t); else toast('Не расслышал');
+  } catch (e) { toast('Не расслышал: ' + (e.message || e)); }
+}
+async function nativeSave(name, text) {
+  try {
+    const r = await PL.Filesystem.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' });
+    await PL.Share.share({ title: name, url: r.uri, dialogTitle: 'Сохранить копию лиц' });
+  } catch (e) { toast('Не удалось сохранить: ' + (e.message || e)); }
+}
+if (NATIVE) {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="http"]'); if (!a) return;
+    e.preventDefault(); location.href = a.href;
+  }, true);
+  try { PL.App.addListener('appStateChange', s => { if (s.isActive) { sync(false); notifyDue(); } }); } catch {}
+}
 
 /* ---------- storage (IndexedDB) ---------- */
 let dbp;
@@ -233,6 +284,7 @@ function voiceText(c) {
   return t;
 }
 function speak(t) {
+  if (NATIVE && PL.TextToSpeech) { PL.TextToSpeech.stop().catch(() => {}).then(() => PL.TextToSpeech.speak({ text: t, lang: 'ru-RU', rate: 1.0, category: 'playback' })).catch(() => {}); return; }
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ru-RU'; u.rate = 1.05; speechSynthesis.speak(u); } catch {}
 }
 
@@ -477,7 +529,7 @@ function planForm(p) {
   };
 }
 function renderPlan() {
-  renderRems(); renderToday();
+  renderRems(); renderToday(); clearTimeout(renderPlan.t); renderPlan.t = setTimeout(scheduleNative, 1500);
   const el = $('#plan'); if (!el) return;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const items = plan.map((x, i) => ({ x, i, t: parseDate(F(x, 'Дата')) })).filter(o => !/пример/i.test(Object.values(o.x).join(' ')) || plan.length < 3);
@@ -495,6 +547,7 @@ async function planDone(i) {
 }
 let recog = null;
 function listen() {
+  if (NATIVE && PL.SpeechRecognition) return nativeListen();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast('Распознавание речи недоступно в этом браузере. Откройте в Chrome.'); return; }
   if (recog) { recog.stop(); return; }
@@ -580,6 +633,7 @@ function notifyDue() {
   if (!due.length) return;
   const txt = due.slice(0, 3).map(x => F(x, 'Клиент') + ': ' + F(x, 'Что')).join('; ');
   toast('Пора написать: ' + txt, 5000);
+  if (NATIVE) return;
   try { if (Notification.permission === 'granted') navigator.serviceWorker.ready.then(r => r.showNotification('Подсказчик: пора написать клиентам', { body: txt, icon: 'icon-192.png', tag: 'due' })); } catch {}
 }
 function remForm(p) {
@@ -631,7 +685,9 @@ function renderToday() {
 }
 /* ---------- backup ---------- */
 async function exportFaces() {
-  const blob = new Blob([JSON.stringify({ v: 1, faces, at: Date.now() })], { type: 'application/json' });
+  const json = JSON.stringify({ v: 1, faces, at: Date.now() });
+  if (NATIVE) return nativeSave('podskazchik-lica-' + fmtD(new Date()) + '.json', json);
+  const blob = new Blob([json], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'podskazchik-lica-' + new Date().toLocaleDateString('ru-RU') + '.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -676,7 +732,7 @@ document.addEventListener('click', e => {
 $('#q').oninput = renderPeople;
 $('#b-mic').onclick = listen; $('#b-mic2').onclick = listen; $('#b-addplan').onclick = () => planForm({}); $('#b-addrem').onclick = () => remForm({});
 $('#s-tpl').onchange = e => { S.settings.tpl = e.target.value; save(); };
-$('#b-notif').onclick = () => { try { Notification.requestPermission().then(r => toast(r === 'granted' ? 'Уведомления включены' : 'Уведомления не разрешены')); } catch { toast('Уведомления недоступны'); } };
+$('#b-notif').onclick = () => { if (NATIVE) { scheduleNative().then(() => toast('Уведомления включены')); return; } try { Notification.requestPermission().then(r => toast(r === 'granted' ? 'Уведомления включены' : 'Уведомления не разрешены')); } catch { toast('Уведомления недоступны'); } };
 $('#b-new').onclick = () => newPersonForm('', null, id => openPerson(id));
 $('#s-url').onchange = e => { S.settings.url = e.target.value.trim(); save(); };
 $('#s-key').onchange = e => { S.settings.key = e.target.value.trim(); save(); };
@@ -697,7 +753,7 @@ function codeWithKey() {
 let codeText = '';
 $('#b-copy').onclick = () => { const t = codeWithKey(); $('#code').textContent = t; navigator.clipboard.writeText(t).then(() => toast('Код скопирован, ключ уже вписан'), () => toast('Выделите код вручную')); };
 $('#s-url').addEventListener('change', () => { if (S.settings.url && S.settings.key) sync(true); });
-let instEv; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; $('#b-inst').hidden = false; });
+let instEv; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; if (!NATIVE) $('#b-inst').hidden = false; });
 $('#b-inst').onclick = () => instEv && instEv.prompt();
 addEventListener('online', () => sync(false));
 $('#ver').textContent = VERSION;
@@ -714,7 +770,7 @@ $('#ver').textContent = VERSION;
   st(contacts.length ? contacts.length + ' чел.' : 'нет данных');
   fetch('apps-script.gs').then(r => r.text()).then(t => { codeText = t; $('#code').textContent = S.settings.key ? t.replace('ПОМЕНЯЙТЕ-ЭТОТ-КЛЮЧ', S.settings.key) : t; }).catch(() => {});
   if (navigator.storage?.persist) navigator.storage.persist();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!NATIVE && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!S.synced || Date.now() - S.synced > 3 * 3600e3) sync(false);
   loadModels().catch(e => st('модели не загрузились'));
   renderPlan(); notifyDue();
