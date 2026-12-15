@@ -1,6 +1,6 @@
 'use strict';
 {
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\(.*?\)/g, ' ').replace(/[^a-zа-я0-9ñáéíóúü ]/gi, ' ').replace(/\s+/g, ' ').trim();
@@ -690,7 +690,13 @@ $('#b-exp').onclick = exportFaces; $('#b-imp').onclick = () => $('#f-imp').click
 $('#f-imp').onchange = e => { if (e.target.files[0]) importFaces(e.target.files[0]).catch(err => toast('Ошибка: ' + err.message)); e.target.value = ''; };
 $('#b-wipe').onclick = () => openDlg(`<h2 style="margin-top:0">Удалить все лица?</h2><p>Все запомненные фото и отпечатки лиц будут стёрты из телефона. Таблица не изменится.</p><div class="row"><button class="danger" id="w-ok">Удалить</button><button id="w-x">Отмена</button></div>`)
   && ($('#w-x').onclick = closeDlg, $('#w-ok').onclick = async () => { await facesClear(); faces = []; renderPeople(); closeDlg(); toast('Лица удалены'); });
-$('#b-copy').onclick = () => navigator.clipboard.writeText($('#code').textContent).then(() => toast('Код скопирован'), () => toast('Выделите код вручную'));
+function codeWithKey() {
+  if (!S.settings.key) { const a = new Uint8Array(12); crypto.getRandomValues(a); S.settings.key = Array.from(a, b => b.toString(36).padStart(2, '0')).join('').slice(0, 20); $('#s-key').value = S.settings.key; save(); }
+  return codeText.replace('ПОМЕНЯЙТЕ-ЭТОТ-КЛЮЧ', S.settings.key);
+}
+let codeText = '';
+$('#b-copy').onclick = () => { const t = codeWithKey(); $('#code').textContent = t; navigator.clipboard.writeText(t).then(() => toast('Код скопирован, ключ уже вписан'), () => toast('Выделите код вручную')); };
+$('#s-url').addEventListener('change', () => { if (S.settings.url && S.settings.key) sync(true); });
 let instEv; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; $('#b-inst').hidden = false; });
 $('#b-inst').onclick = () => instEv && instEv.prompt();
 addEventListener('online', () => sync(false));
@@ -706,7 +712,7 @@ $('#ver').textContent = VERSION;
   $('#s-url').value = S.settings.url; $('#s-key').value = S.settings.key; $('#s-tpl').value = S.settings.tpl; $('#s-voice').checked = S.settings.voice; $('#s-photo').checked = S.settings.photo;
   $('#s-thr').value = S.settings.thr; $('#thr-v').textContent = (+S.settings.thr).toFixed(2);
   st(contacts.length ? contacts.length + ' чел.' : 'нет данных');
-  fetch('apps-script.gs').then(r => r.text()).then(t => { $('#code').textContent = t; }).catch(() => {});
+  fetch('apps-script.gs').then(r => r.text()).then(t => { codeText = t; $('#code').textContent = S.settings.key ? t.replace('ПОМЕНЯЙТЕ-ЭТОТ-КЛЮЧ', S.settings.key) : t; }).catch(() => {});
   if (navigator.storage?.persist) navigator.storage.persist();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!S.synced || Date.now() - S.synced > 3 * 3600e3) sync(false);
