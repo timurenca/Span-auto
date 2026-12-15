@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3b3a">
+<title>Подсказчик</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0d1514);--card:light-dark(#fff,#16211f);--ink:light-dark(#10201e,#e7efed);--mut:light-dark(#5b6d6a,#93a6a2);--line:light-dark(#dbe4e2,#26332f);--main:#0b3b3a;--acc:#ff7a2f;--ok:#1f9d6b;--warn:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+header{background:var(--main);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;flex:1;font-weight:650}
+header small{opacity:.75;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav button{background:none;border:0;border-radius:0;color:var(--mut);font:inherit;font-size:13px;padding:8px 2px 12px;min-height:60px;flex-direction:column;gap:2px}
+nav button[aria-current=true]{color:var(--acc);font-weight:650}
+nav svg{display:block;margin:0 auto 2px;width:24px;height:24px}
+section[hidden]{display:none}
+h2{font-size:18px;margin:18px 0 8px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,.btn{font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;min-height:48px;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.big{min-height:72px;font-size:17px;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}
+button.dark{background:var(--main);border-color:var(--main);color:#fff}
+button.danger{color:var(--warn)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=url],input[type=search],textarea,select{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}
+.stage{position:relative;background:#000;border-radius:16px;overflow:hidden;margin-top:12px}
+.stage video,.stage canvas,.stage img{display:block;width:100%;height:auto}
+.stage canvas.ov{position:absolute;inset:0;width:100%;height:100%}
+.stage .bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px}
+.stage .bar button{flex:1;background:rgba(0,0,0,.6);color:#fff;border-color:transparent}
+.face{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.face:first-child{border-top:0}
+.face img,.av{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--line)}
+.face .t{flex:1}
+.who{font-size:30px;font-weight:700;line-height:1.1;margin:0}
+.full{font-size:16px;color:var(--mut);margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:light-dark(#e6f1ef,#203330);border-radius:99px;padding:3px 10px;font-size:14px}
+.chip.o{background:var(--acc);color:#fff}
+.hint dt{font-size:13px;color:var(--mut);margin-top:10px}
+.hint dd{margin:2px 0 0;font-size:17px}
+.ask{background:light-dark(#fff2e9,#3a2618);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:18px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1 1 120px}
+.list .face{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;max-width:92vw;font-size:15px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:16px;overflow:auto;max-height:86vh}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:10px;max-height:240px;overflow:auto}
+.sw{display:flex;align-items:center;gap:10px;margin:10px 0}
+.sw input{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Подсказчик</h1><small id="st">загрузка…</small></header>
+<main>
+<section id="v-rec">
+  <div class="card" id="today" hidden style="margin-top:0"></div>
+  <div class="btns">
+    <button class="big pri" id="b-live">Живая камера</button>
+    <button class="big dark" id="b-shot">Сфотографировать</button>
+    <button class="big" id="b-gal">Фото из галереи<br>(и с очков)</button>
+    <button class="big" id="b-vid">Видео из галереи</button>
+  </div>
+  <div class="row"><button id="b-vrec">Снять видео-обзор (вечеринка, встреча)</button></div>
+  <div class="row"><button id="b-mic">Сказать команду</button></div>
+  <input type="file" id="f-shot" accept="image/*" capture="environment" hidden>
+  <input type="file" id="f-gal" accept="image/*" multiple hidden>
+  <input type="file" id="f-vid" accept="video/*" hidden>
+  <input type="file" id="f-vrec" accept="video/*" capture="environment" hidden>
+  <div id="live" class="stage" hidden>
+    <video id="vid" playsinline muted></video>
+    <canvas class="ov" id="ov"></canvas>
+    <div class="bar"><button id="b-flip">Сменить камеру</button><button id="b-grab">Запомнить кадр</button><button id="b-stop">Стоп</button></div>
+  </div>
+  <div class="prog" id="prog" hidden><i></i></div>
+  <div id="out"></div>
+  <p class="mut" id="tip">Наведите камеру на человека, медленно проведите телефоном по залу или снимите видео-обзор. Приложение покажет и назовёт всех знакомых. Если человек незнакомый приложению, нажмите «Кто это?» и выберите его из таблицы. В следующий раз оно само подскажет, кто это.</p>
+</section>
+
+<section id="v-ppl" hidden>
+  <input type="search" id="q" placeholder="Поиск: имя, фамилия, работа, район…">
+  <div class="row"><button id="b-new">+ Новый человек</button></div>
+  <div class="card list" id="ppl"></div>
+</section>
+
+<section id="v-pln" hidden>
+  <div class="row" style="margin-top:0"><button class="pri" id="b-mic2">Сказать команду</button></div>
+  <p class="mut">Например: «Завтра в 10 съездить к Карлосу почистить кондиционер» или «Напоминай Карлосу каждые полгода чистку кондиционера».</p>
+  <h2>Напоминания</h2>
+  <div class="card list" id="rems"></div>
+  <div class="row"><button id="b-addrem">+ Напоминание</button></div>
+  <h2>План</h2>
+  <div class="card list" id="plan"></div>
+  <div class="row"><button id="b-addplan">+ В план вручную</button></div>
+</section>
+
+<section id="v-set" hidden>
+  <div class="card">
+    <h2 style="margin-top:0">Google Таблица</h2>
+    <label for="s-url">Ссылка веб-приложения (…/exec)</label>
+    <input type="url" id="s-url" placeholder="https://script.google.com/macros/s/…/exec">
+    <label for="s-key">Секретный ключ</label>
+    <input type="text" id="s-key" autocomplete="off">
+    <div class="row"><button class="pri" id="b-sync">Обновить сейчас</button><button id="b-xlsx">Загрузить Excel-файл</button></div>
+    <input type="file" id="f-xlsx" accept=".xlsx,.xls,.csv" hidden>
+    <p class="mut" id="s-info"></p>
+    <details><summary>Как подключить Google Таблицу (5 минут, один раз)</summary>
+      <ol class="mut">
+        <li>Нажмите «Копировать код» ниже. Секретный ключ впишется сам.</li>
+        <li>Откройте на компьютере Google Таблицу «Знакомства и связи (Подсказчик)» → меню «Расширения» → «Apps Script».</li>
+        <li>Удалите всё, что там есть, и вставьте код.</li>
+        <li>Слева «Сервисы» (+) → «People API» → «Добавить». Это для Google Контактов.</li>
+        <li>Вверху выберите функцию «setup» → «Выполнить» → разрешите доступ (это ваш собственный скрипт, Google покажет предупреждение: «Дополнительно» → «Перейти»).</li>
+        <li>«Развернуть» → «Новое развертывание» → шестерёнка → «Веб-приложение». Выполнять как «Я», доступ «Все». «Развернуть».</li>
+        <li>Скопируйте ссылку, которая заканчивается на /exec, вставьте выше и нажмите «Обновить сейчас». На телефоне вставьте ту же ссылку и тот же ключ.</li>
+      </ol>
+      <button id="b-copy">Копировать код</button>
+      <pre id="code">загрузка…</pre>
+    </details>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Подсказки</h2>
+    <div class="sw"><input type="checkbox" id="s-voice"><label for="s-voice" style="margin:0;color:inherit">Говорить подсказку голосом (в наушник или очки)</label></div>
+    <div class="row"><button id="b-notif">Включить уведомления</button></div>
+    <label for="s-tpl">Сообщение клиенту для кнопки «Написать» ({имя}, {что})</label>
+    <textarea id="s-tpl" rows="3"></textarea>
+    <label for="s-thr">Строгость узнавания: <b id="thr-v"></b></label>
+    <input type="range" id="s-thr" min="0.35" max="0.65" step="0.01" style="width:100%">
+    <p class="mut">Левее: реже ошибается, но реже узнаёт. Правее: узнаёт чаще, но может спутать похожих.</p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Лица и приватность</h2>
+    <p class="mut">«Отпечатки» лиц, по которым идёт узнавание, хранятся только в этом телефоне и никуда не отправляются. Резервную копию можно сохранить файлом.</p>
+    <div class="sw"><input type="checkbox" id="s-photo"><label for="s-photo" style="margin:0;color:inherit">Первое фото человека ставить в его Google Контакт (видно при звонке)</label></div>
+    <p id="s-faces"></p>
+    <div class="row"><button id="b-exp">Сохранить копию лиц</button><button id="b-imp">Восстановить из копии</button></div>
+    <input type="file" id="f-imp" accept=".json,application/json" hidden>
+    <div class="row"><button class="danger" id="b-wipe">Удалить все лица</button></div>
+  </div>
+  <div class="row"><button id="b-inst" hidden class="pri">Установить на телефон</button></div>
+  <p class="mut">Версия <span id="ver"></span></p>
+</section>
+</main>
+
+<nav>
+  <button data-v="rec" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Узнать</button>
+  <button data-v="ppl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.5 3.5 5.2"/></svg>Люди</button>
+  <button data-v="pln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>План</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Настройки</button>
+</nav>
+
+<dialog id="dlg"><div class="in" id="dlg-in"></div></dialog>
+
+<script src="lib/face-api.js"></script>
+<script src="lib/xlsx.mini.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

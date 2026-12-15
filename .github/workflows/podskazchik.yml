@@ -1,0 +1,56 @@
+name: Build Podskazchik APK
+
+on:
+  push:
+    branches: [podskazchik-android]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podskazchik-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install and copy web app into Android
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Podskazchik.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Podskazchik-APK
+          path: Podskazchik.apk
+          compression-level: 0
+
+      - name: Publish as release (stable download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete podskazchik-latest --yes --cleanup-tag || true
+          gh release create podskazchik-latest Podskazchik.apk \
+            --target "$GITHUB_SHA" \
+            --title "Подсказчик (Android), сборка ${GITHUB_RUN_NUMBER}" \
+            --notes "Скачайте Podskazchik.apk на телефон и установите. Новая сборка ставится поверх старой, лица и данные сохраняются."

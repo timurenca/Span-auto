@@ -1,0 +1,10 @@
+{
+  "appId": "com.timur.podskazchik",
+  "appName": "Подсказчик",
+  "webDir": "web",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "LocalNotifications": { "iconColor": "#FF7A2F" }
+  }
+}
