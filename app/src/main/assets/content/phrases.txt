@@ -327,3 +327,728 @@
 Какая жара! | ¡Qué calor hace! | | | Hakueterei!
 Увидимся, друг. | Nos vemos, amigo. | | |
 Счастливого пути. | Buen viaje. | Boa viagem. | Have a good trip. | Tereho porãke.
+
+@ med | Медицина: у врача | медицина, больница, поликлиника, доктор
+Я хочу записаться к врачу. | Quiero sacar un turno con el médico. |  | I'd like to make a doctor's appointment. |
+У меня запись на десять часов. | Tengo turno a las diez. |  | I have an appointment at ten. |
+У меня болит горло. | Me duele la garganta. |  | I have a sore throat. |
+У меня болит спина. | Me duele la espalda. |  | My back hurts. |
+У меня болит зуб. | Me duele una muela. |  | I have a toothache. |
+У меня болит ухо. | Me duele el oído. |  | My ear hurts. |
+У меня кашель. | Tengo tos. |  | I have a cough. |
+У меня насморк. | Estoy resfriado. |  | I have a cold. |
+У меня кружится голова. | Estoy mareado. |  | I feel dizzy. |
+Меня тошнит. | Tengo náuseas. |  | I feel sick to my stomach. |
+У меня понос. | Tengo diarrea. |  | I have diarrhea. |
+Меня рвало всю ночь. | Vomité toda la noche. |  | I was throwing up all night. |
+Это началось три дня назад. | Empezó hace tres días. |  | It started three days ago. |
+Боль сильная. | El dolor es fuerte. |  | The pain is strong. |
+Боль то появляется, то проходит. | El dolor va y viene. |  | The pain comes and goes. |
+Меня укусила собака. | Me mordió un perro. |  | A dog bit me. |
+Меня укусило насекомое. | Me picó un bicho. |  | An insect bit me. |
+Я порезался. | Me corté. |  | I cut myself. |
+Я упал и ударился. | Me caí y me golpeé. |  | I fell and hurt myself. |
+Кажется, это перелом. | Creo que está quebrado. |  | I think it's broken. |
+У меня аллергия на пенициллин. | Soy alérgico a la penicilina. |  | I'm allergic to penicillin. |
+У меня диабет. | Tengo diabetes. |  | I have diabetes. |
+У меня высокое давление. | Tengo la presión alta. |  | I have high blood pressure. |
+Я принимаю эти лекарства. | Tomo estos remedios. |  | I take these medicines. |
+Мне нужно сдать анализ крови? | ¿Tengo que hacerme un análisis de sangre? |  | Do I need a blood test? |
+Где сделать рентген? | ¿Dónde me hago la radiografía? |  | Where can I get an X-ray? |
+Это серьёзно? | ¿Es grave? |  | Is it serious? |
+Сколько дней мне лечиться? | ¿Cuántos días tengo que hacer el tratamiento? |  | How many days is the treatment? |
+Можете дать мне справку? | ¿Me puede dar un certificado médico? |  | Can you give me a medical certificate? |
+Сколько стоит консультация? | ¿Cuánto cuesta la consulta? |  | How much is the consultation? |
+Где приёмный покой? | ¿Dónde queda urgencias? |  | Where is the emergency room? |
+Напишите, пожалуйста, рецепт. | Escríbame la receta, por favor. |  | Please write me a prescription. |
+
+@ pharm | Аптека и лекарства | лекарства, таблетки
+У вас есть что-нибудь от простуды? | ¿Tiene algo para el resfrío? |  | Do you have something for a cold? |
+Мне нужно что-нибудь от кашля. | Necesito algo para la tos. |  | I need something for a cough. |
+Мне нужно что-нибудь от аллергии. | Necesito algo para la alergia. |  | I need something for an allergy. |
+Мне нужно обезболивающее. | Necesito un analgésico. |  | I need a painkiller. |
+Это продаётся без рецепта? | ¿Se vende sin receta? |  | Is it sold without a prescription? |
+Сколько раз в день это принимать? | ¿Cuántas veces por día lo tomo? |  | How many times a day do I take it? |
+Принимать до еды или после? | ¿Antes o después de comer? |  | Before or after meals? |
+По одной таблетке каждые восемь часов. | Una pastilla cada ocho horas. |  | One pill every eight hours. |
+У вас есть средство от комаров? | ¿Tiene repelente para mosquitos? |  | Do you have mosquito repellent? |
+Мне нужен солнцезащитный крем. | Necesito protector solar. |  | I need sunscreen. |
+Дайте, пожалуйста, пластырь. | Deme unas curitas, por favor. |  | Some band-aids, please. |
+Мне нужен бинт и вата. | Necesito una venda y algodón. |  | I need a bandage and cotton. |
+У вас есть средство от ожогов? | ¿Tiene algo para las quemaduras? |  | Do you have something for burns? |
+Есть аналог этого лекарства? | ¿Hay un genérico de este remedio? |  | Is there a generic for this medicine? |
+Это можно детям? | ¿Se les puede dar a los niños? |  | Can children take it? |
+Это вызывает сонливость? | ¿Da sueño? |  | Does it make you sleepy? |
+Мне нужен термометр. | Necesito un termómetro. |  | I need a thermometer. |
+Аптека работает круглосуточно? | ¿La farmacia está abierta las veinticuatro horas? |  | Is the pharmacy open twenty-four hours? |
+Можно измерить давление? | ¿Me puede tomar la presión? |  | Can you check my blood pressure? |
+
+@ dent | Зубной врач | зубной, стоматолог, зубы
+Мне нужен зубной врач. | Necesito un dentista. |  | I need a dentist. |
+У меня выпала пломба. | Se me cayó una tapadura. |  | A filling fell out. |
+Зуб болит, когда я пью холодное. | Me duele la muela cuando tomo algo frío. |  | My tooth hurts when I drink something cold. |
+У меня опухла десна. | Tengo la encía hinchada. |  | My gum is swollen. |
+Я сломал зуб. | Se me rompió un diente. |  | I broke a tooth. |
+Вы можете сделать почистку? | ¿Me puede hacer una limpieza? |  | Can you do a cleaning? |
+Зуб нужно удалить? | ¿Hay que sacar la muela? |  | Does the tooth need to come out? |
+Сделайте, пожалуйста, укол. | Póngame anestesia, por favor. |  | Please give me an anesthetic. |
+Мне больно. | Me duele. |  | It hurts. |
+Сколько стоит пломба? | ¿Cuánto cuesta una tapadura? |  | How much is a filling? |
+Сколько визитов понадобится? | ¿Cuántas sesiones voy a necesitar? |  | How many visits will I need? |
+Когда мне можно есть? | ¿Cuándo puedo comer? |  | When can I eat? |
+
+@ pool | Бассейн: строительство | бассейн, строительство бассейна
+Я строю бассейны. | Construyo piscinas. |  | I build swimming pools. |
+Какого размера будет бассейн? | ¿De qué tamaño va a ser la piscina? |  | What size will the pool be? |
+Восемь метров на четыре. | Ocho metros por cuatro. |  | Eight meters by four. |
+Какая глубина нужна? | ¿Qué profundidad quiere? |  | How deep do you want it? |
+Глубина от одного до полутора метров. | La profundidad va de un metro a un metro y medio. |  | The depth goes from one meter to one and a half. |
+Сначала нужно выкопать котлован. | Primero hay que excavar el pozo. |  | First we need to dig the hole. |
+Здесь нужен экскаватор. | Acá hace falta una retroexcavadora. |  | We need an excavator here. |
+Сделаем бетонную чашу. | Vamos a hacer el vaso de hormigón. |  | We'll make a concrete shell. |
+Нужно связать арматуру. | Hay que atar el hierro. |  | We need to tie the rebar. |
+Стены нужно гидроизолировать. | Hay que impermeabilizar las paredes. |  | The walls need waterproofing. |
+Какую плитку вы хотите? | ¿Qué cerámica quiere? |  | What tiles do you want? |
+Можно сделать мозаику. | Se puede poner venecita. |  | We can use mosaic tiles. |
+Или поставим готовую чашу из стеклопластика. | O ponemos una piscina de fibra de vidrio. |  | Or we install a fiberglass pool. |
+Где будет стоять насос и фильтр? | ¿Dónde va a estar la bomba y el filtro? |  | Where will the pump and filter go? |
+Нужно проложить трубы до машинного отделения. | Hay que llevar los caños hasta la sala de máquinas. |  | We need to run the pipes to the equipment room. |
+Здесь будут форсунки, а там скиммер. | Acá van los retornos y allá el skimmer. |  | The return jets go here and the skimmer over there. |
+Донный слив ставим в самом глубоком месте. | El sumidero de fondo va en la parte más honda. |  | The main drain goes in the deepest part. |
+Хотите подсветку в бассейне? | ¿Quiere luces en la piscina? |  | Do you want lights in the pool? |
+Можно поставить противоток. | Se puede poner un equipo de nado contracorriente. |  | We can install a counter-current swim system. |
+Хотите подогрев воды? | ¿Quiere climatizar el agua? |  | Do you want to heat the water? |
+Тепловой насос или солнечные коллекторы? | ¿Bomba de calor o paneles solares? |  | A heat pump or solar panels? |
+Вокруг сделаем бортовой камень. | Alrededor ponemos el borde atérmico. |  | We'll put coping stones around it. |
+Сколько времени займёт работа? | ¿Cuánto tiempo va a llevar la obra? |  | How long will the work take? |
+Примерно шесть недель. | Unas seis semanas, más o menos. |  | About six weeks. |
+Нужно разрешение на строительство? | ¿Hace falta un permiso de construcción? |  | Do we need a building permit? |
+Я пришлю вам смету. | Le mando el presupuesto. |  | I'll send you the quote. |
+Половина вперёд, остальное в конце. | La mitad por adelantado y el resto al final. |  | Half up front and the rest at the end. |
+Первое заполнение водой займёт два дня. | El primer llenado va a llevar dos días. |  | The first fill will take two days. |
+
+@ poolcare | Бассейн: уход и химия | уход, химия, вода в бассейне
+Я обслуживаю бассейны. | Hago mantenimiento de piscinas. |  | I do pool maintenance. |
+Вода зелёная. | El agua está verde. |  | The water is green. |
+Вода мутная. | El agua está turbia. |  | The water is cloudy. |
+Нужно проверить уровень хлора. | Hay que medir el cloro. |  | We need to check the chlorine level. |
+Нужно проверить кислотность. | Hay que medir el pH. |  | We need to check the pH. |
+Кислотность слишком высокая. | El pH está muy alto. |  | The pH is too high. |
+Добавим понижатель кислотности. | Le agregamos reductor de pH. |  | We'll add pH reducer. |
+Нужна шоковая хлорка. | Hace falta un tratamiento de choque con cloro. |  | It needs a chlorine shock. |
+Добавим альгицид. | Le ponemos alguicida. |  | We'll add algaecide. |
+Добавим коагулянт, чтобы вода стала прозрачной. | Le ponemos clarificador para que el agua quede cristalina. |  | We'll add clarifier so the water gets clear. |
+Хлорные таблетки кладём в поплавок. | Las pastillas de cloro van en el flotador. |  | The chlorine tablets go in the floater. |
+Нужно почистить скиммер. | Hay que limpiar el skimmer. |  | The skimmer needs cleaning. |
+Нужно пропылесосить дно. | Hay que aspirar el fondo. |  | The bottom needs vacuuming. |
+Сетка нужна, чтобы собирать листья. | La red sirve para sacar las hojas. |  | The net is for taking out leaves. |
+Нужно почистить стены щёткой. | Hay que cepillar las paredes. |  | The walls need brushing. |
+Нужно сделать обратную промывку фильтра. | Hay que hacer el retrolavado del filtro. |  | The filter needs a backwash. |
+Песок в фильтре пора менять. | Ya hay que cambiar la arena del filtro. |  | It's time to change the filter sand. |
+Сколько часов в день работает насос? | ¿Cuántas horas por día funciona la bomba? |  | How many hours a day does the pump run? |
+Летом фильтрация восемь часов в день. | En verano, ocho horas de filtrado por día. |  | In summer, eight hours of filtration a day. |
+Насос шумит. | La bomba hace ruido. |  | The pump is noisy. |
+Насос подсасывает воздух. | La bomba chupa aire. |  | The pump is sucking air. |
+Где-то течёт вода. | Hay una pérdida de agua. |  | There's a water leak somewhere. |
+Уровень воды упал. | Bajó el nivel del agua. |  | The water level went down. |
+Нужно долить воды. | Hay que completar el agua. |  | We need to top up the water. |
+Манометр показывает высокое давление. | El manómetro marca mucha presión. |  | The pressure gauge shows high pressure. |
+Солевой хлоратор не работает. | El clorador salino no funciona. |  | The salt chlorinator isn't working. |
+Не купайтесь до завтра. | No se bañen hasta mañana. |  | Don't swim until tomorrow. |
+Я приезжаю раз в неделю. | Vengo una vez por semana. |  | I come once a week. |
+Обслуживание стоит двести тысяч в месяц. | El mantenimiento cuesta doscientos mil por mes. |  | Maintenance costs two hundred thousand a month. |
+На зиму накроем бассейн тентом. | Para el invierno tapamos la piscina con la lona. |  | For winter we'll cover the pool with a tarp. |
+
+@ ac | Кондиционеры | кондиционер, кондиционеры, сплит
+Кондиционер не охлаждает. | El aire no enfría. |  | The air conditioner isn't cooling. |
+Кондиционер не включается. | El aire no prende. |  | The air conditioner won't turn on. |
+Из кондиционера капает вода. | El aire gotea. |  | The air conditioner is dripping water. |
+Кондиционер плохо пахнет. | El aire tiene mal olor. |  | The air conditioner smells bad. |
+Внешний блок сильно шумит. | La unidad de afuera hace mucho ruido. |  | The outdoor unit is very noisy. |
+Пульт не работает. | El control remoto no funciona. |  | The remote control doesn't work. |
+Нужно почистить фильтры. | Hay que limpiar los filtros. |  | The filters need cleaning. |
+Нужно сделать полную чистку. | Hay que hacerle una limpieza completa. |  | It needs a full cleaning. |
+Не хватает фреона. | Le falta gas. |  | It's low on refrigerant. |
+Нужно дозаправить фреоном. | Hay que cargarle gas. |  | It needs a refrigerant recharge. |
+Какой у него фреон? | ¿Qué gas usa? |  | What refrigerant does it use? |
+Где-то утечка фреона. | Hay una fuga de gas. |  | There's a refrigerant leak. |
+Сгорел компрессор. | Se quemó el compresor. |  | The compressor burned out. |
+Сгорел конденсатор. | Se quemó el capacitor. |  | The capacitor burned out. |
+Дренажная трубка забилась. | Se tapó el caño de desagüe. |  | The drain pipe is clogged. |
+Плата управления сломалась. | Se rompió la placa. |  | The control board is broken. |
+Сколько стоит установка? | ¿Cuánto cuesta la instalación? |  | How much is the installation? |
+Какая мощность нужна для этой комнаты? | ¿Cuántas frigorías hacen falta para esta pieza? |  | What capacity does this room need? |
+Для этой комнаты хватит двенадцати тысяч БТЕ. | Para esta pieza alcanza con doce mil BTU. |  | Twelve thousand BTU is enough for this room. |
+Это инверторный кондиционер? | ¿Es un aire inverter? |  | Is it an inverter air conditioner? |
+Инвертор экономит электричество. | El inverter ahorra energía. |  | An inverter saves electricity. |
+Где повесим внутренний блок? | ¿Dónde ponemos la unidad de adentro? |  | Where shall we put the indoor unit? |
+Внешний блок поставим на кронштейны. | La unidad de afuera va en ménsulas. |  | The outdoor unit goes on brackets. |
+Трасса будет длиной четыре метра. | La cañería va a tener cuatro metros. |  | The line set will be four meters long. |
+Нужно просверлить стену. | Hay que perforar la pared. |  | We need to drill through the wall. |
+Нужна отдельная розетка и автомат. | Hace falta un tomacorriente y una llave térmica aparte. |  | It needs its own outlet and breaker. |
+Сначала сделаем вакуум. | Primero hacemos vacío. |  | First we pull a vacuum. |
+Поставьте режим охлаждения на двадцать четыре градуса. | Póngalo en frío a veinticuatro grados. |  | Set it to cool at twenty-four degrees. |
+Включите режим осушения. | Póngalo en modo deshumidificar. |  | Switch it to dry mode. |
+Гарантия на установку один год. | La instalación tiene un año de garantía. |  | The installation has a one-year warranty. |
+Чистку лучше делать каждые полгода. | Conviene limpiarlo cada seis meses. |  | It's best to clean it every six months. |
+
+@ elec | Электрика | электрика, электричество, свет
+Выбило автомат. | Saltó la llave térmica. |  | The breaker tripped. |
+Где электрощиток? | ¿Dónde está el tablero eléctrico? |  | Where is the electrical panel? |
+Розетка не работает. | El tomacorriente no funciona. |  | The outlet doesn't work. |
+Лампочка перегорела. | Se quemó el foco. |  | The light bulb burned out. |
+Выключатель сломан. | La llave de luz está rota. |  | The light switch is broken. |
+Что-то коротит. | Hay un cortocircuito. |  | There's a short circuit. |
+Пахнет горелой проводкой. | Hay olor a cable quemado. |  | It smells like burnt wiring. |
+Меня ударило током. | Me dio corriente. |  | I got an electric shock. |
+Сначала отключите электричество. | Primero corte la luz. |  | First turn off the power. |
+Нужно поменять проводку. | Hay que cambiar el cableado. |  | The wiring needs replacing. |
+Какое сечение у кабеля? | ¿De qué sección es el cable? |  | What gauge is the cable? |
+Нужен кабель два с половиной квадрата. | Hace falta cable de dos y medio. |  | We need two point five millimeter cable. |
+Здесь нужна розетка с заземлением. | Acá hace falta un tomacorriente con tierra. |  | We need a grounded outlet here. |
+Нужно поставить УЗО. | Hay que poner un disyuntor diferencial. |  | We need to install a residual current device. |
+Напряжение скачет. | La tensión sube y baja. |  | The voltage keeps jumping. |
+Нужен стабилизатор напряжения. | Hace falta un estabilizador. |  | We need a voltage stabilizer. |
+Сколько стоит повесить люстру? | ¿Cuánto cobra por colgar una lámpara? |  | How much to hang a ceiling light? |
+Хочу поставить уличное освещение. | Quiero poner luces afuera. |  | I want to put in outdoor lighting. |
+Нужен генератор на случай отключений. | Hace falta un generador para los cortes de luz. |  | We need a generator for power cuts. |
+Я хочу поставить солнечные панели. | Quiero instalar paneles solares. |  | I want to install solar panels. |
+Счёт за электричество очень большой. | La factura de luz vino muy alta. |  | The electricity bill is very high. |
+
+@ plumb | Сантехника и вода | сантехника, водопровод, трубы
+Нет горячей воды. | No hay agua caliente. |  | There's no hot water. |
+Труба течёт. | Pierde el caño. |  | The pipe is leaking. |
+Кран капает. | Gotea la canilla. |  | The tap is dripping. |
+Унитаз засорился. | Se tapó el inodoro. |  | The toilet is clogged. |
+Раковина засорилась. | Se tapó la pileta. |  | The sink is clogged. |
+Бачок не набирает воду. | El tanque del inodoro no carga. |  | The toilet tank won't fill. |
+Вода плохо уходит. | El agua no corre bien. |  | The water drains slowly. |
+Где перекрыть воду? | ¿Dónde se corta el agua? |  | Where do I shut off the water? |
+Перекройте главный кран. | Cierre la llave de paso. |  | Close the main valve. |
+Слабый напор воды. | Hay poca presión de agua. |  | The water pressure is low. |
+Нужен насос для давления. | Hace falta una bomba presurizadora. |  | We need a booster pump. |
+Бак на крыше пустой. | El tanque de arriba está vacío. |  | The roof tank is empty. |
+Бойлер не греет. | El termotanque no calienta. |  | The water heater doesn't heat. |
+Душ не работает. | La ducha no funciona. |  | The shower doesn't work. |
+Пахнет канализацией. | Hay olor a cloaca. |  | It smells like sewage. |
+Септик полный. | El pozo ciego está lleno. |  | The septic tank is full. |
+Нужно вызвать ассенизатора. | Hay que llamar al camión atmosférico. |  | We need to call the septic truck. |
+Нужно поменять смеситель. | Hay que cambiar la grifería. |  | The faucet needs replacing. |
+Сколько вы берёте за вызов? | ¿Cuánto cobra la visita? |  | How much do you charge for a visit? |
+Вода из скважины чистая? | ¿El agua del pozo es potable? |  | Is the well water drinkable? |
+Нужен фильтр для воды. | Hace falta un filtro de agua. |  | We need a water filter. |
+
+@ car | Автосервис | автосервис, мастерская, механик
+Машина не заводится. | El auto no arranca. |  | The car won't start. |
+Сел аккумулятор. | Se descargó la batería. |  | The battery is dead. |
+Можете прикурить мне машину? | ¿Me puede pasar corriente? |  | Can you give me a jump start? |
+Где ближайший шиномонтаж? | ¿Dónde hay una gomería cerca? |  | Where is the nearest tire shop? |
+Двигатель перегревается. | El motor recalienta. |  | The engine is overheating. |
+Загорелась лампочка на панели. | Se prendió una luz en el tablero. |  | A warning light came on. |
+Тормоза скрипят. | Los frenos chillan. |  | The brakes are squeaking. |
+Что-то стучит в подвеске. | Algo golpea en el tren delantero. |  | Something is knocking in the suspension. |
+Течёт масло. | Pierde aceite. |  | It's leaking oil. |
+Нужно поменять масло и фильтры. | Hay que cambiar el aceite y los filtros. |  | The oil and filters need changing. |
+Проверьте, пожалуйста, тормозную жидкость. | Revise el líquido de frenos, por favor. |  | Please check the brake fluid. |
+Не работает кондиционер в машине. | No anda el aire del auto. |  | The car's air conditioning doesn't work. |
+Коробка передач плохо переключается. | La caja no entra bien los cambios. |  | The gearbox shifts badly. |
+Это дизель. | Es diésel. |  | It's a diesel. |
+Нужно сделать развал-схождение. | Hay que hacer la alineación. |  | It needs a wheel alignment. |
+Сколько стоит деталь? | ¿Cuánto sale el repuesto? |  | How much is the part? |
+Деталь нужно заказывать? | ¿Hay que pedir el repuesto? |  | Does the part have to be ordered? |
+Где купить запчасти? | ¿Dónde compro repuestos? |  | Where can I buy spare parts? |
+Покажите мне старую деталь. | Muéstreme la pieza vieja. |  | Show me the old part. |
+Проверьте давление в шинах. | Revise la presión de las cubiertas. |  | Check the tire pressure. |
+Мне нужен эвакуатор. | Necesito una grúa. |  | I need a tow truck. |
+
+@ airport | Аэропорт и самолёт | аэропорт, самолёт, рейс
+Где регистрация на рейс? | ¿Dónde es el check-in? |  | Where is check-in? |
+Вот мой паспорт и билет. | Acá tiene mi pasaporte y mi pasaje. |  | Here is my passport and ticket. |
+Я хочу сдать один чемодан. | Quiero despachar una valija. |  | I want to check one suitcase. |
+Это ручная кладь. | Esto es equipaje de mano. |  | This is hand luggage. |
+Сколько можно провозить багажа? | ¿Cuántos kilos de equipaje puedo llevar? |  | How much luggage can I take? |
+Можно место у окна? | ¿Me da un asiento de ventanilla? |  | Can I have a window seat? |
+Можно место у прохода? | ¿Me da un asiento de pasillo? |  | Can I have an aisle seat? |
+Какой выход на посадку? | ¿Cuál es la puerta de embarque? |  | Which gate is it? |
+Во сколько начинается посадка? | ¿A qué hora empieza el embarque? |  | What time does boarding start? |
+Рейс задерживается? | ¿El vuelo está demorado? |  | Is the flight delayed? |
+Рейс отменили. | Cancelaron el vuelo. |  | The flight was cancelled. |
+Я опоздал на пересадку. | Perdí la conexión. |  | I missed my connection. |
+Мой чемодан не прилетел. | Mi valija no llegó. |  | My suitcase didn't arrive. |
+Где выдача багажа? | ¿Dónde se retira el equipaje? |  | Where is baggage claim? |
+Мой чемодан повреждён. | Mi valija llegó rota. |  | My suitcase is damaged. |
+Я здесь в отпуске. | Estoy de vacaciones. |  | I'm here on vacation. |
+Я пробуду здесь две недели. | Me voy a quedar dos semanas. |  | I'll be staying two weeks. |
+Где можно взять такси? | ¿Dónde tomo un taxi? |  | Where can I get a taxi? |
+Можно воды, пожалуйста? | ¿Me da agua, por favor? |  | Can I have some water, please? |
+Можно ещё одно одеяло? | ¿Me da otra manta? |  | Can I have another blanket? |
+
+@ hotel | Гостиница | гостиница, отель
+У меня забронирован номер. | Tengo una reserva. |  | I have a reservation. |
+У вас есть свободные номера? | ¿Tiene habitaciones libres? |  | Do you have any rooms available? |
+Номер на двоих на три ночи. | Una habitación doble para tres noches. |  | A double room for three nights. |
+Сколько стоит ночь? | ¿Cuánto cuesta la noche? |  | How much is it per night? |
+Завтрак включён? | ¿El desayuno está incluido? |  | Is breakfast included? |
+Во сколько завтрак? | ¿A qué hora es el desayuno? |  | What time is breakfast? |
+Во сколько нужно освободить номер? | ¿A qué hora hay que dejar la habitación? |  | What time is checkout? |
+Можно оставить у вас вещи? | ¿Puedo dejar mis cosas acá? |  | Can I leave my things here? |
+В номере не работает кондиционер. | En la habitación no funciona el aire. |  | The air conditioning in my room doesn't work. |
+Нет полотенец. | No hay toallas. |  | There are no towels. |
+Слишком шумно. | Hay mucho ruido. |  | It's too noisy. |
+Можно поменять номер? | ¿Puedo cambiar de habitación? |  | Can I change rooms? |
+Я потерял ключ. | Perdí la llave. |  | I lost my key. |
+Разбудите меня в шесть, пожалуйста. | Despiértenme a las seis, por favor. |  | Please wake me up at six. |
+Можно вызвать мне такси? | ¿Me puede llamar un taxi? |  | Can you call me a taxi? |
+Я хочу остаться ещё на одну ночь. | Quiero quedarme una noche más. |  | I want to stay one more night. |
+Можно счёт, пожалуйста? | ¿Me da la cuenta, por favor? |  | Can I have the bill, please? |
+Где здесь бассейн? | ¿Dónde está la piscina? |  | Where is the pool? |
+Есть парковка? | ¿Tienen estacionamiento? |  | Do you have parking? |
+
+@ travel | Путешествия и экскурсии | путешествие, путешествия, экскурсия, туризм
+Что стоит посмотреть в городе? | ¿Qué vale la pena ver en la ciudad? |  | What's worth seeing in the city? |
+Как туда добраться? | ¿Cómo llego hasta ahí? |  | How do I get there? |
+Это далеко пешком? | ¿Está lejos para ir caminando? |  | Is it far to walk? |
+Сколько стоит вход? | ¿Cuánto cuesta la entrada? |  | How much is the entrance? |
+Во сколько открывается музей? | ¿A qué hora abre el museo? |  | What time does the museum open? |
+Есть экскурсия на английском? | ¿Hay visita guiada en inglés? |  | Is there a guided tour in English? |
+Можно здесь фотографировать? | ¿Se puede sacar fotos acá? |  | Can I take photos here? |
+Сфотографируйте нас, пожалуйста. | ¿Nos saca una foto, por favor? |  | Could you take a photo of us, please? |
+Я ищу этот адрес. | Estoy buscando esta dirección. |  | I'm looking for this address. |
+Покажите на карте, пожалуйста. | Muéstreme en el mapa, por favor. |  | Show me on the map, please. |
+Где ближайший банкомат? | ¿Dónde hay un cajero cerca? |  | Where is the nearest ATM? |
+Хочу поехать к водопадам Игуасу. | Quiero ir a las Cataratas del Iguazú. |  | I want to go to Iguazu Falls. |
+Сколько стоит тур на весь день? | ¿Cuánto cuesta la excursión de día completo? |  | How much is the full-day tour? |
+Откуда отправляется автобус? | ¿De dónde sale el ómnibus? |  | Where does the bus leave from? |
+Мне билет до Энкарнасьона. | Un pasaje a Encarnación, por favor. |  | A ticket to Encarnación, please. |
+Здесь безопасно ночью? | ¿Es seguro acá de noche? |  | Is it safe here at night? |
+Какие местные блюда стоит попробовать? | ¿Qué comida típica tengo que probar? |  | What local food should I try? |
+Где можно купить сувениры? | ¿Dónde puedo comprar recuerdos? |  | Where can I buy souvenirs? |
+Мы тут впервые. | Es la primera vez que venimos. |  | It's our first time here. |
+Здесь очень красиво. | Es muy lindo acá. |  | It's very beautiful here. |
+
+@ rent | Аренда дома | аренда, снять дом
+Я ищу дом в аренду. | Busco una casa para alquilar. |  | I'm looking for a house to rent. |
+Я ищу квартиру на год. | Busco un departamento por un año. |  | I'm looking for an apartment for a year. |
+Сколько залог? | ¿Cuánto es el depósito? |  | How much is the deposit? |
+Нужен гарант? | ¿Piden garante? |  | Do you require a guarantor? |
+Дом с мебелью? | ¿La casa está amueblada? |  | Is the house furnished? |
+Сколько спален? | ¿Cuántos dormitorios tiene? |  | How many bedrooms does it have? |
+Сколько ванных комнат? | ¿Cuántos baños tiene? |  | How many bathrooms does it have? |
+Есть гараж? | ¿Tiene garaje? |  | Is there a garage? |
+Есть кондиционеры во всех комнатах? | ¿Hay aire en todas las piezas? |  | Is there air conditioning in every room? |
+Можно с собакой? | ¿Se aceptan perros? |  | Are dogs allowed? |
+Можно посмотреть дом сегодня? | ¿Puedo ver la casa hoy? |  | Can I see the house today? |
+Район спокойный? | ¿El barrio es tranquilo? |  | Is the neighborhood quiet? |
+Рядом есть магазины? | ¿Hay negocios cerca? |  | Are there shops nearby? |
+На какой срок договор? | ¿El contrato es por cuánto tiempo? |  | How long is the lease? |
+Можно на шесть месяцев? | ¿Se puede por seis meses? |  | Is six months possible? |
+Когда можно въехать? | ¿Cuándo me puedo mudar? |  | When can I move in? |
+Платить нужно в начале месяца? | ¿Se paga a principio de mes? |  | Is rent paid at the start of the month? |
+Можно платить переводом? | ¿Puedo pagar por transferencia? |  | Can I pay by bank transfer? |
+Кто платит за ремонт? | ¿Quién paga los arreglos? |  | Who pays for repairs? |
+Кто чистит бассейн? | ¿Quién se encarga de la piscina? |  | Who takes care of the pool? |
+Здесь бывают перебои с водой? | ¿Acá se corta el agua seguido? |  | Does the water get cut off often here? |
+Есть интернет? | ¿Hay internet? |  | Is there internet? |
+Покажите, пожалуйста, счётчики. | Muéstreme los medidores, por favor. |  | Please show me the meters. |
+Можно немного снизить цену? | ¿Se puede bajar un poco el precio? |  | Could you lower the price a little? |
+Я беру этот дом. | Me quedo con esta casa. |  | I'll take this house. |
+Мне нужна копия договора. | Necesito una copia del contrato. |  | I need a copy of the contract. |
+Сломался водонагреватель, почините, пожалуйста. | Se rompió el termotanque, ¿lo puede arreglar? |  | The water heater broke, can you fix it? |
+Я съезжаю в конце месяца. | Me mudo a fin de mes. |  | I'm moving out at the end of the month. |
+Когда вы вернёте залог? | ¿Cuándo me devuelve el depósito? |  | When will you return my deposit? |
+
+@ build | Найм мастера и договор | мастер, бригада, подрядчик
+Я ищу хорошего мастера. | Busco un buen albañil. |  | I'm looking for a good builder. |
+Вы можете посоветовать мастера? | ¿Me puede recomendar a alguien? |  | Can you recommend someone? |
+Вы делали такую работу раньше? | ¿Ya hizo este tipo de trabajo? |  | Have you done this kind of work before? |
+Покажите фото своих работ. | Muéstreme fotos de sus trabajos. |  | Show me photos of your work. |
+Сколько вы берёте за день? | ¿Cuánto cobra por día? |  | How much do you charge per day? |
+Сколько стоит вся работа? | ¿Cuánto sale todo el trabajo? |  | How much is the whole job? |
+Материал ваш или мой? | ¿El material lo pone usted o yo? |  | Do you supply the materials or do I? |
+Напишите список материалов. | Hágame la lista de materiales. |  | Write me a list of materials. |
+Когда можете начать? | ¿Cuándo puede empezar? |  | When can you start? |
+Когда закончите? | ¿Cuándo termina? |  | When will you finish? |
+Сколько человек будет работать? | ¿Cuántas personas van a trabajar? |  | How many people will be working? |
+Во сколько вы начинаете работу? | ¿A qué hora empiezan a trabajar? |  | What time do you start work? |
+Я плачу за каждый этап. | Pago por cada etapa. |  | I pay for each stage. |
+Аванс тридцать процентов. | El adelanto es del treinta por ciento. |  | The advance is thirty percent. |
+Остальное после окончания работы. | El resto cuando termine el trabajo. |  | The rest when the job is done. |
+Это сделано не так, как договаривались. | Esto no está como acordamos. |  | This isn't what we agreed on. |
+Это нужно переделать. | Hay que rehacer esto. |  | This needs to be redone. |
+Стена кривая. | La pared está torcida. |  | The wall is crooked. |
+Проверьте уровнем. | Fíjese con el nivel. |  | Check it with the level. |
+Не торопитесь, сделайте хорошо. | No se apure, hágalo bien. |  | Don't rush, do it right. |
+Вы сегодня придёте? | ¿Viene hoy? |  | Are you coming today? |
+Почему вчера никого не было? | ¿Por qué ayer no vino nadie? |  | Why didn't anyone come yesterday? |
+Уберите мусор после работы. | Limpien la basura después del trabajo. |  | Clean up the debris after work. |
+Хорошая работа, спасибо. | Buen trabajo, gracias. |  | Good job, thanks. |
+
+@ party | Вечеринка и знакомства | вечеринка, праздник, тусовка
+Привет, я друг Карлоса. | Hola, soy amigo de Carlos. |  | Hi, I'm a friend of Carlos. |
+Ты откуда знаешь хозяина? | ¿De dónde conocés al dueño de casa? |  | How do you know the host? |
+Ты здесь живёшь? | ¿Vivís acá? |  | Do you live here? |
+Я переехал сюда из России. | Me mudé acá desde Rusia. |  | I moved here from Russia. |
+Я ещё учу испанский. | Todavía estoy aprendiendo español. |  | I'm still learning Spanish. |
+Хочешь что-нибудь выпить? | ¿Querés tomar algo? |  | Do you want something to drink? |
+Тебе принести пиво? | ¿Te traigo una cerveza? |  | Shall I bring you a beer? |
+Я не пью алкоголь. | No tomo alcohol. |  | I don't drink alcohol. |
+За нас! | ¡Salud! |  | Cheers! |
+Классная музыка! | ¡Qué buena música! |  | Great music! |
+Потанцуем? | ¿Bailamos? |  | Shall we dance? |
+Я плохо танцую. | Bailo mal. |  | I'm a bad dancer. |
+Научишь меня? | ¿Me enseñás? |  | Will you teach me? |
+Ты здесь с друзьями? | ¿Viniste con amigos? |  | Are you here with friends? |
+У тебя красивая улыбка. | Tenés una sonrisa linda. |  | You have a beautiful smile. |
+Мне с тобой интересно. | Me gusta hablar con vos. |  | I like talking with you. |
+Дашь свой номер? | ¿Me pasás tu número? |  | Can I have your number? |
+Давай встретимся ещё. | Veámonos otra vez. |  | Let's meet again. |
+Может, выпьем кофе на неделе? | ¿Tomamos un café esta semana? |  | Shall we get coffee this week? |
+Мне пора идти. | Ya me tengo que ir. |  | I have to go now. |
+Было здорово! | ¡Estuvo genial! |  | It was great! |
+Спасибо за приглашение. | Gracias por la invitación. |  | Thanks for the invitation. |
+Что мне принести? | ¿Qué llevo? |  | What should I bring? |
+С днём рождения! | ¡Feliz cumpleaños! |  | Happy birthday! |
+С Новым годом! | ¡Feliz año nuevo! |  | Happy New Year! |
+Счастливого Рождества! | ¡Feliz Navidad! |  | Merry Christmas! |
+
+@ date | Свидание | свидание, романтика
+Ты свободна в субботу? | ¿Estás libre el sábado? |  | Are you free on Saturday? |
+Хочешь поужинать со мной? | ¿Querés cenar conmigo? |  | Would you like to have dinner with me? |
+Я заеду за тобой в восемь. | Te paso a buscar a las ocho. |  | I'll pick you up at eight. |
+Ты прекрасно выглядишь. | Estás muy linda. |  | You look beautiful. |
+Расскажи о себе. | Contame de vos. |  | Tell me about yourself. |
+У тебя есть дети? | ¿Tenés hijos? |  | Do you have children? |
+Я разведён. | Estoy divorciado. |  | I'm divorced. |
+Я прекрасно провёл время. | La pasé muy bien. |  | I had a great time. |
+Ты мне нравишься. | Me gustás. |  | I like you. |
+Я по тебе скучаю. | Te extraño. |  | I miss you. |
+Напиши, когда доберёшься домой. | Avisame cuando llegues a tu casa. |  | Text me when you get home. |
+Когда мы снова увидимся? | ¿Cuándo nos vemos de nuevo? |  | When will we see each other again? |
+Я угощаю. | Yo invito. |  | It's my treat. |
+
+@ bank | Банк и деньги | банк, обмен валюты
+Я хочу открыть счёт. | Quiero abrir una cuenta. |  | I'd like to open an account. |
+Я хочу поменять доллары. | Quiero cambiar dólares. |  | I want to change dollars. |
+Какой сегодня курс? | ¿A cuánto está el dólar hoy? |  | What's today's exchange rate? |
+Банкомат съел мою карту. | El cajero se tragó mi tarjeta. |  | The ATM swallowed my card. |
+Банкомат не выдал деньги. | El cajero no me dio la plata. |  | The ATM didn't give me the money. |
+Моя карта не работает. | Mi tarjeta no funciona. |  | My card doesn't work. |
+Я хочу заблокировать карту. | Quiero bloquear mi tarjeta. |  | I want to block my card. |
+Я хочу сделать перевод. | Quiero hacer una transferencia. |  | I want to make a transfer. |
+Мне прислали перевод из-за границы. | Me mandaron un giro del exterior. |  | Someone sent me money from abroad. |
+Какая комиссия? | ¿Cuánto es la comisión? |  | What's the fee? |
+Можно снять наличные? | ¿Puedo sacar efectivo? |  | Can I withdraw cash? |
+Разменяйте, пожалуйста, эту купюру. | ¿Me cambia este billete, por favor? |  | Can you break this bill, please? |
+Мне нужна выписка со счёта. | Necesito un extracto de cuenta. |  | I need a bank statement. |
+Как оплатить счёт за свет? | ¿Cómo pago la factura de luz? |  | How do I pay the electricity bill? |
+
+@ phone | Телефон и интернет | телефон, связь, интернет
+Мне нужна сим-карта. | Necesito un chip. |  | I need a SIM card. |
+Какой оператор лучше? | ¿Qué compañía es mejor? |  | Which carrier is better? |
+Я хочу пополнить баланс. | Quiero cargar saldo. |  | I want to top up my balance. |
+Сколько стоит пакет интернета? | ¿Cuánto cuesta el paquete de datos? |  | How much is the data package? |
+У меня закончился интернет. | Se me terminaron los datos. |  | I ran out of data. |
+Здесь не ловит. | Acá no hay señal. |  | There's no signal here. |
+Интернет очень медленный. | El internet está muy lento. |  | The internet is very slow. |
+Интернет не работает со вчерашнего дня. | No hay internet desde ayer. |  | The internet has been down since yesterday. |
+Я хочу подключить интернет домой. | Quiero poner internet en mi casa. |  | I want to get internet at home. |
+Когда придёт техник? | ¿Cuándo viene el técnico? |  | When will the technician come? |
+Перезагрузите роутер. | Reinicie el router. |  | Restart the router. |
+У меня разбился экран. | Se me rompió la pantalla. |  | My screen broke. |
+Телефон не заряжается. | El celular no carga. |  | The phone won't charge. |
+Можно у вас зарядить телефон? | ¿Puedo cargar el celular acá? |  | Can I charge my phone here? |
+Напиши мне в ватсап. | Escribime por WhatsApp. |  | Message me on WhatsApp. |
+Тебя плохо слышно. | No te escucho bien. |  | I can't hear you well. |
+Связь прервалась. | Se cortó la llamada. |  | The call dropped. |
+Отправь мне геолокацию. | Mandame tu ubicación. |  | Send me your location. |
+
+@ police | Полиция и экстренные случаи | полиция, авария, экстренный
+Произошла авария. | Hubo un accidente. |  | There was an accident. |
+Есть раненые. | Hay heridos. |  | There are injured people. |
+Никто не пострадал. | Nadie salió herido. |  | Nobody got hurt. |
+Пожар! | ¡Fuego! |  | Fire! |
+Вызовите пожарных. | Llame a los bomberos. |  | Call the fire department. |
+Меня ограбили. | Me asaltaron. |  | I was robbed. |
+У меня украли кошелёк. | Me robaron la billetera. |  | My wallet was stolen. |
+Ко мне в дом залезли воры. | Entraron ladrones a mi casa. |  | Thieves broke into my house. |
+Я хочу написать заявление. | Quiero hacer una denuncia. |  | I want to file a report. |
+Мне нужна копия заявления для страховой. | Necesito una copia de la denuncia para el seguro. |  | I need a copy of the report for the insurance. |
+Мне нужен переводчик. | Necesito un traductor. |  | I need a translator. |
+Я иностранец. | Soy extranjero. |  | I'm a foreigner. |
+Я хочу позвонить в посольство. | Quiero llamar a la embajada. |  | I want to call the embassy. |
+Это был красный автомобиль. | Era un auto rojo. |  | It was a red car. |
+Он уехал в ту сторону. | Se fue para allá. |  | He went that way. |
+Вот документы на машину. | Acá están los papeles del auto. |  | Here are the car documents. |
+Что я нарушил? | ¿Qué infracción cometí? |  | What did I do wrong? |
+Где оплатить штраф? | ¿Dónde pago la multa? |  | Where do I pay the fine? |
+Держитесь от меня подальше! | ¡Aléjese de mí! |  | Stay away from me! |
+Здесь опасно. | Acá es peligroso. |  | It's dangerous here. |
+Мне нужна помощь, я потерялся. | Necesito ayuda, estoy perdido. |  | I need help, I'm lost. |
+
+@ docs | Миграция и госучреждения | миграция, резиденция, паспортный стол
+Я хочу оформить резиденцию. | Quiero tramitar la residencia. |  | I want to apply for residency. |
+Какие документы нужны для резиденции? | ¿Qué papeles hacen falta para la residencia? |  | What documents are needed for residency? |
+Мне нужна справка о несудимости. | Necesito el certificado de antecedentes. |  | I need a criminal record certificate. |
+Документ нужно легализовать? | ¿Hay que apostillar el documento? |  | Does the document need an apostille? |
+Нужен официальный перевод? | ¿Hace falta una traducción oficial? |  | Is an official translation needed? |
+Где сделать копии? | ¿Dónde saco fotocopias? |  | Where can I make copies? |
+Где заверить подпись? | ¿Dónde certifico la firma? |  | Where can I get a signature certified? |
+Мне нужен нотариус. | Necesito un escribano. |  | I need a notary. |
+Я хочу получить удостоверение личности. | Quiero sacar la cédula. |  | I want to get my ID card. |
+Где нужно заплатить пошлину? | ¿Dónde pago la tasa? |  | Where do I pay the fee? |
+Какое окно? | ¿Qué ventanilla? |  | Which window? |
+Нужно записаться заранее? | ¿Hay que sacar turno antes? |  | Do I need to book in advance? |
+Кто последний в очереди? | ¿Quién es el último? |  | Who is last in line? |
+Мне не хватает какого-то документа? | ¿Me falta algún papel? |  | Am I missing a document? |
+Когда можно забрать? | ¿Cuándo lo puedo retirar? |  | When can I pick it up? |
+Мне нужен налоговый номер. | Necesito sacar el RUC. |  | I need a tax number. |
+Я хочу купить землю. | Quiero comprar un terreno. |  | I want to buy a plot of land. |
+Эта земля с документами? | ¿El terreno tiene título? |  | Does the land have a title deed? |
+
+@ taxi | Такси и автобус | такси, автобус
+Вызовите мне такси, пожалуйста. | Pídame un taxi, por favor. |  | Please call me a taxi. |
+Сколько будет стоить до центра? | ¿Cuánto sale hasta el centro? |  | How much to the center? |
+Включите, пожалуйста, счётчик. | Ponga el taxímetro, por favor. |  | Please turn on the meter. |
+Подождите меня пять минут. | Espéreme cinco minutos. |  | Wait for me five minutes. |
+Можно побыстрее? Я опаздываю. | ¿Puede ir más rápido? Estoy atrasado. |  | Can you go faster? I'm late. |
+Едьте, пожалуйста, помедленнее. | Vaya más despacio, por favor. |  | Please drive more slowly. |
+Включите кондиционер, пожалуйста. | Prenda el aire, por favor. |  | Please turn on the air conditioning. |
+Скажите, когда мне выходить. | Avíseme dónde me bajo. |  | Tell me where to get off. |
+Следующая остановка, пожалуйста. | Me bajo en la próxima. |  | I'm getting off at the next stop. |
+Во сколько последний автобус? | ¿A qué hora sale el último colectivo? |  | What time is the last bus? |
+Я закажу машину через приложение. | Pido un auto por la aplicación. |  | I'll order a car through the app. |
+Где вы меня ждёте? | ¿Dónde me espera? |  | Where are you waiting for me? |
+
+@ market | Рынок и торг | рынок, базар, торг
+Почём килограмм помидоров? | ¿A cuánto está el kilo de tomate? |  | How much is a kilo of tomatoes? |
+Дайте мне полкило. | Deme medio kilo. |  | Give me half a kilo. |
+Дайте мне три штуки. | Deme tres. |  | Give me three. |
+Можно попробовать? | ¿Puedo probar? |  | Can I try it? |
+Это слишком дорого. | Está muy caro. |  | It's too expensive. |
+Сделайте скидку. | Hágame un descuento. |  | Give me a discount. |
+Если возьму два, будет дешевле? | ¿Si llevo dos, me hace mejor precio? |  | If I take two, will you give me a better price? |
+Последняя цена? | ¿Último precio? |  | What's your final price? |
+Хорошо, беру. | Bueno, lo llevo. |  | Okay, I'll take it. |
+Нет, спасибо, я ещё посмотрю. | No, gracias, voy a mirar un poco más. |  | No, thanks, I'll keep looking. |
+Есть пакет? | ¿Tiene una bolsa? |  | Do you have a bag? |
+Какие фрукты сейчас по сезону? | ¿Qué fruta hay de estación? |  | What fruit is in season? |
+Дайте спелые манго. | Deme mangos maduros. |  | Give me ripe mangoes. |
+Вы завтра будете здесь? | ¿Mañana va a estar acá? |  | Will you be here tomorrow? |
+Это местное или привозное? | ¿Esto es nacional o importado? |  | Is this local or imported? |
+
+@ neigh | Соседи | соседи, сосед
+Здравствуйте, я ваш новый сосед. | Hola, soy su nuevo vecino. |  | Hello, I'm your new neighbor. |
+Мы переехали в дом напротив. | Nos mudamos a la casa de enfrente. |  | We moved into the house across the street. |
+Если что-то нужно, обращайтесь. | Cualquier cosa, me avisa. |  | If you need anything, let me know. |
+Вы не знаете хорошего электрика? | ¿No conoce un buen electricista? |  | Do you know a good electrician? |
+Когда приезжает мусоровоз? | ¿Cuándo pasa el camión de la basura? |  | When does the garbage truck come? |
+Ваша собака лает всю ночь. | Su perro ladra toda la noche. |  | Your dog barks all night. |
+Можно потише музыку? | ¿Puede bajar un poco la música? |  | Could you turn the music down a bit? |
+Ваше дерево падает на мой забор. | Su árbol se está cayendo sobre mi muralla. |  | Your tree is falling onto my wall. |
+Можете присмотреть за домом, пока меня нет? | ¿Me puede cuidar la casa mientras no estoy? |  | Can you keep an eye on my house while I'm away? |
+Я уеду на неделю. | Me voy por una semana. |  | I'll be away for a week. |
+Приходите к нам на асадо в воскресенье. | Vengan a comer un asado el domingo. |  | Come over for a barbecue on Sunday. |
+У вас тоже нет света? | ¿Ustedes tampoco tienen luz? |  | Is your power out too? |
+Здесь безопасный район? | ¿El barrio es seguro? |  | Is the neighborhood safe? |
+Спасибо за помощь, вы очень добры. | Gracias por la ayuda, es muy amable. |  | Thanks for the help, you're very kind. |
+
+@ kids | Дети и школа | дети, школа, садик
+Я хочу записать ребёнка в школу. | Quiero inscribir a mi hijo en la escuela. |  | I want to enroll my child in school. |
+Сколько стоит месяц обучения? | ¿Cuánto es la cuota mensual? |  | How much is the monthly fee? |
+Во сколько начинаются уроки? | ¿A qué hora empiezan las clases? |  | What time do classes start? |
+Во сколько забирать ребёнка? | ¿A qué hora lo retiro? |  | What time do I pick him up? |
+Нужна школьная форма? | ¿Hace falta uniforme? |  | Is a uniform required? |
+Мой сын не говорит по-испански. | Mi hijo no habla español. |  | My son doesn't speak Spanish. |
+Есть уроки испанского для иностранцев? | ¿Hay clases de español para extranjeros? |  | Are there Spanish classes for foreigners? |
+Как он учится? | ¿Cómo le va en la escuela? |  | How is he doing in school? |
+Моя дочь заболела и не придёт. | Mi hija está enferma y no va a ir. |  | My daughter is sick and won't come. |
+Какое домашнее задание? | ¿Qué tarea tienen? |  | What homework do they have? |
+Есть ли школьный автобус? | ¿Hay transporte escolar? |  | Is there a school bus? |
+Где детская площадка? | ¿Dónde hay una plaza para niños? |  | Where is a playground? |
+Не бегай! | ¡No corras! |  | Don't run! |
+Помой руки. | Lavate las manos. |  | Wash your hands. |
+Пора спать. | Es hora de dormir. |  | It's bedtime. |
+Молодец! | ¡Muy bien! |  | Well done! |
+
+@ sport | Спорт и фитнес | спорт, фитнес, тренировка
+Сколько стоит абонемент в зал? | ¿Cuánto cuesta la cuota del gimnasio? |  | How much is a gym membership? |
+Можно разовое посещение? | ¿Puedo pagar un solo día? |  | Can I pay for a single visit? |
+Во сколько открывается зал? | ¿A qué hora abre el gimnasio? |  | What time does the gym open? |
+Покажите, как пользоваться этим тренажёром. | Muéstreme cómo se usa esta máquina. |  | Show me how to use this machine. |
+Вы ещё занимаетесь на этом тренажёре? | ¿Todavía usás esta máquina? |  | Are you still using this machine? |
+Я хочу записаться на плавание. | Quiero anotarme en natación. |  | I want to sign up for swimming. |
+Где можно поиграть в футбол? | ¿Dónde se puede jugar al fútbol? |  | Where can I play soccer? |
+Хочешь сыграть с нами? | ¿Querés jugar con nosotros? |  | Do you want to play with us? |
+Я бегаю по утрам. | Salgo a correr a la mañana. |  | I go running in the morning. |
+Я потянул мышцу. | Me desgarré. |  | I pulled a muscle. |
+За какую команду ты болеешь? | ¿De qué equipo sos? |  | Which team do you support? |
+Во сколько матч? | ¿A qué hora es el partido? |  | What time is the match? |
+Какой счёт? | ¿Cómo van? |  | What's the score? |
+Гол! | ¡Gol! |  | Goal! |
+
+@ beauty | Парикмахерская | парикмахерская, стрижка
+Я хочу подстричься. | Quiero cortarme el pelo. |  | I'd like a haircut. |
+Нужно записываться? | ¿Hay que sacar turno? |  | Do I need an appointment? |
+Немного короче, пожалуйста. | Un poco más corto, por favor. |  | A little shorter, please. |
+Только подровнять кончики. | Solo las puntas. |  | Just a trim. |
+Сзади покороче, сверху подлиннее. | Corto atrás y más largo arriba. |  | Short at the back and longer on top. |
+Подровняйте бороду, пожалуйста. | Arrégleme la barba, por favor. |  | Please trim my beard. |
+Как на этой фотографии. | Como en esta foto. |  | Like in this photo. |
+Сколько я вам должен? | ¿Cuánto le debo? |  | How much do I owe you? |
+Мне нравится, спасибо. | Me gusta, gracias. |  | I like it, thanks. |
+Я хочу сделать маникюр. | Quiero hacerme las manos. |  | I'd like a manicure. |
+
+@ vet | Ветеринар и животные | ветеринар, животные, собака
+Моя собака заболела. | Mi perro está enfermo. |  | My dog is sick. |
+Она ничего не ест. | No quiere comer nada. |  | She won't eat anything. |
+Ему нужны прививки. | Necesita las vacunas. |  | He needs his vaccinations. |
+У собаки клещи. | El perro tiene garrapatas. |  | The dog has ticks. |
+Нужно средство от блох. | Hace falta algo para las pulgas. |  | We need something for fleas. |
+Где купить корм? | ¿Dónde compro balanceado? |  | Where can I buy pet food? |
+Ей нужна стерилизация. | Hay que castrarla. |  | She needs to be spayed. |
+Можно оставить собаку на неделю? | ¿Puedo dejar al perro por una semana? |  | Can I leave the dog for a week? |
+Осторожно, он кусается. | Cuidado, muerde. |  | Careful, he bites. |
+Не бойтесь, он добрый. | No tenga miedo, es bueno. |  | Don't be afraid, he's friendly. |
+Во дворе змея! | ¡Hay una víbora en el patio! |  | There's a snake in the yard! |
+Нужно убрать гнездо ос. | Hay que sacar un nido de avispas. |  | We need to remove a wasp nest. |
+
+@ garden | Сад и участок | сад, участок, огород
+Нужно покосить траву. | Hay que cortar el pasto. |  | The grass needs cutting. |
+Сколько вы берёте за покос? | ¿Cuánto cobra por cortar el pasto? |  | How much do you charge to cut the grass? |
+Нужно обрезать деревья. | Hay que podar los árboles. |  | The trees need pruning. |
+Это дерево нужно спилить. | Hay que cortar este árbol. |  | This tree needs to be cut down. |
+Нужно поставить забор. | Hay que hacer una muralla. |  | We need to put up a wall. |
+Хочу посадить фруктовые деревья. | Quiero plantar árboles frutales. |  | I want to plant fruit trees. |
+Что здесь хорошо растёт? | ¿Qué crece bien acá? |  | What grows well here? |
+Нужно поливать каждый день. | Hay que regar todos los días. |  | It needs watering every day. |
+Хочу поставить автоматический полив. | Quiero poner riego automático. |  | I want to install automatic irrigation. |
+Муравьи едят растения. | Las hormigas se comen las plantas. |  | Ants are eating the plants. |
+Нужно отравить муравьёв. | Hay que poner veneno para las hormigas. |  | We need to put down ant poison. |
+Где купить землю и удобрения? | ¿Dónde compro tierra y abono? |  | Where can I buy soil and fertilizer? |
+Нужно вывезти ветки и мусор. | Hay que sacar las ramas y la basura. |  | The branches and rubbish need hauling away. |
+Можно сжигать листья? | ¿Se pueden quemar las hojas? |  | Is it allowed to burn leaves? |
+
+@ clean | Уборка и помощь по дому | уборка, домработница, стирка
+Я ищу помощницу по дому. | Busco una empleada doméstica. |  | I'm looking for a housekeeper. |
+Вы можете приходить два раза в неделю? | ¿Puede venir dos veces por semana? |  | Can you come twice a week? |
+Пожалуйста, помойте окна. | Por favor, limpie los vidrios. |  | Please clean the windows. |
+Помойте пол на кухне. | Limpie el piso de la cocina. |  | Clean the kitchen floor. |
+Постирайте, пожалуйста, это бельё. | Lave esta ropa, por favor. |  | Please wash these clothes. |
+Погладьте рубашки. | Planche las camisas. |  | Iron the shirts. |
+Вынесите мусор. | Saque la basura. |  | Take out the trash. |
+Где лежат средства для уборки? | ¿Dónde están los productos de limpieza? |  | Where are the cleaning products? |
+Закончился стиральный порошок. | Se terminó el jabón en polvo. |  | We're out of laundry detergent. |
+Стиральная машина сломалась. | Se rompió el lavarropas. |  | The washing machine broke. |
+Холодильник не морозит. | La heladera no enfría. |  | The fridge isn't cooling. |
+Вот ключ от дома. | Acá tiene la llave de la casa. |  | Here's the house key. |
+
+@ weather | Погода | жара, дождь, климат
+Какая сегодня погода? | ¿Qué tiempo hace hoy? |  | What's the weather like today? |
+Сегодня очень жарко. | Hoy hace mucho calor. |  | It's very hot today. |
+Сегодня прохладно. | Hoy está fresco. |  | It's cool today. |
+Будет дождь? | ¿Va a llover? |  | Is it going to rain? |
+Идёт сильный дождь. | Está lloviendo fuerte. |  | It's raining hard. |
+Надвигается гроза. | Viene una tormenta. |  | A storm is coming. |
+Очень влажно. | Hay mucha humedad. |  | It's very humid. |
+Сколько сегодня градусов? | ¿Cuántos grados hace hoy? |  | What's the temperature today? |
+Сорок градусов в тени! | ¡Cuarenta grados a la sombra! |  | Forty degrees in the shade! |
+Дует северный ветер. | Hay viento norte. |  | There's a north wind. |
+Улицу затопило. | Se inundó la calle. |  | The street is flooded. |
+Возьми зонтик. | Llevá paraguas. |  | Take an umbrella. |
+Здесь бывает холодно зимой? | ¿Acá hace frío en invierno? |  | Does it get cold here in winter? |
+Наконец-то посвежело. | Por fin refrescó. |  | It finally cooled down. |
+
+@ rest | Ресторан | официант, меню
+Можно меню? | ¿Me trae la carta? |  | Can I have the menu? |
+Какое блюдо дня? | ¿Cuál es el plato del día? |  | What's the dish of the day? |
+Я буду это. | Para mí, esto. |  | I'll have this. |
+Мясо хорошо прожаренное, пожалуйста. | La carne bien cocida, por favor. |  | The meat well done, please. |
+Без острого, пожалуйста. | Sin picante, por favor. |  | Not spicy, please. |
+Это не то, что я заказывал. | Esto no es lo que pedí. |  | This isn't what I ordered. |
+Можно упаковать с собой? | ¿Me lo puede envolver para llevar? |  | Can you wrap it to go? |
+Чаевые включены? | ¿La propina está incluida? |  | Is the tip included? |
+Разделите счёт, пожалуйста. | ¿Nos separa la cuenta, por favor? |  | Could you split the bill, please? |
+
+@ client | Работа с клиентом | клиент, клиенты, заказчик
+Добрый день, я по поводу бассейна. | Buenas tardes, vengo por la piscina. |  | Good afternoon, I'm here about the pool. |
+Чем могу помочь? | ¿En qué le puedo ayudar? |  | How can I help you? |
+Расскажите, что случилось. | Cuénteme qué pasó. |  | Tell me what happened. |
+Когда это началось? | ¿Desde cuándo pasa esto? |  | Since when has this been happening? |
+Мне нужно посмотреть на месте. | Tengo que verlo en el lugar. |  | I need to see it on site. |
+Я могу приехать завтра утром. | Puedo ir mañana a la mañana. |  | I can come tomorrow morning. |
+Вам удобно в четверг? | ¿Le queda bien el jueves? |  | Does Thursday work for you? |
+Пришлите мне адрес. | Mándeme la dirección. |  | Send me the address. |
+Пришлите фото, пожалуйста. | Mándeme una foto, por favor. |  | Send me a photo, please. |
+Я немного опоздаю, извините. | Voy a llegar un poco tarde, disculpe. |  | I'll be a little late, sorry. |
+Я уже еду. | Ya estoy en camino. |  | I'm on my way. |
+Проблема вот в этом. | El problema es este. |  | This is the problem. |
+Нужно заменить эту деталь. | Hay que cambiar esta pieza. |  | This part needs replacing. |
+Ремонт стоит дешевле, чем новый. | Arreglarlo sale más barato que uno nuevo. |  | Repairing it is cheaper than a new one. |
+Цена включает работу и материалы. | El precio incluye mano de obra y materiales. |  | The price includes labor and materials. |
+Я сегодня закончу. | Hoy termino. |  | I'll finish today. |
+Всё готово, проверьте, пожалуйста. | Ya está listo, fíjese por favor. |  | It's all done, please check it. |
+Если что-то не так, звоните мне. | Si hay algún problema, me llama. |  | If anything's wrong, call me. |
+Гарантия шесть месяцев. | Tiene seis meses de garantía. |  | It has a six-month warranty. |
+Можно оплатить наличными или переводом. | Puede pagar en efectivo o por transferencia. |  | You can pay cash or by transfer. |
+Я пришлю вам счёт. | Le mando la factura. |  | I'll send you the invoice. |
+Спасибо, что выбрали нас. | Gracias por elegirnos. |  | Thank you for choosing us. |
+Порекомендуйте нас друзьям. | Recomiéndenos a sus amigos. |  | Recommend us to your friends. |
+Это не входит в цену. | Eso no está incluido en el precio. |  | That's not included in the price. |
+Это будет стоить дополнительно. | Eso tiene un costo adicional. |  | That will cost extra. |
+
+@ ferre | Строительный магазин | хозяйственный, строительный магазин
+У вас есть цемент? | ¿Tiene cemento? |  | Do you have cement? |
+Мне нужно десять мешков цемента. | Necesito diez bolsas de cemento. |  | I need ten bags of cement. |
+Сколько стоит мешок? | ¿Cuánto sale la bolsa? |  | How much is a bag? |
+Вы делаете доставку? | ¿Hacen envío? |  | Do you deliver? |
+Сколько стоит доставка? | ¿Cuánto cuesta el envío? |  | How much is delivery? |
+Можно привезти сегодня? | ¿Me lo pueden traer hoy? |  | Can you bring it today? |
+Мне нужна труба на пятьдесят миллиметров. | Necesito un caño de cincuenta milímetros. |  | I need a fifty millimeter pipe. |
+Нужен клей для труб ПВХ. | Necesito pegamento para caño de PVC. |  | I need PVC pipe glue. |
+Дайте мне коробку шурупов. | Deme una caja de tornillos. |  | Give me a box of screws. |
+Нужны дюбели на восемь. | Necesito tarugos del ocho. |  | I need size eight wall plugs. |
+У вас есть такая же деталь? | ¿Tiene una pieza igual a esta? |  | Do you have a part like this one? |
+Какая краска для улицы? | ¿Qué pintura es para exterior? |  | Which paint is for outdoors? |
+Мне нужно двадцать литров белой краски. | Necesito veinte litros de pintura blanca. |  | I need twenty liters of white paint. |
+Нарежьте мне, пожалуйста, эту доску. | ¿Me corta esta tabla, por favor? |  | Could you cut this board for me, please? |
+Можно вернуть, если не подойдёт? | ¿Lo puedo devolver si no sirve? |  | Can I return it if it doesn't fit? |
+Сделайте скидку за опт. | Hágame precio por cantidad. |  | Give me a bulk discount. |
+Сколько стоит куб песка? | ¿Cuánto sale el metro de arena? |  | How much is a cubic meter of sand? |
+Нужна щебёнка. | Necesito piedra triturada. |  | I need crushed stone. |
+Дайте мне тысячу кирпичей. | Deme mil ladrillos. |  | Give me a thousand bricks. |
+Где расписаться? | ¿Dónde firmo? |  | Where do I sign? |
+
+@ cook | Кухня и готовка | готовка, кухня, рецепт
+Что приготовим на ужин? | ¿Qué cocinamos para la cena? |  | What shall we cook for dinner? |
+Как это готовят? | ¿Cómo se prepara esto? |  | How do you make this? |
+Нарежь лук. | Cortá la cebolla. |  | Chop the onion. |
+Почисти картошку. | Pelá las papas. |  | Peel the potatoes. |
+Вскипяти воду. | Hervé el agua. |  | Boil the water. |
+Добавь соль. | Agregale sal. |  | Add salt. |
+Пожарь на сковородке. | Freílo en la sartén. |  | Fry it in the pan. |
+Поставь в духовку на полчаса. | Ponelo en el horno media hora. |  | Put it in the oven for half an hour. |
+Уже готово? | ¿Ya está listo? |  | Is it ready yet? |
+Попробуй, хватает соли? | Probá, ¿le falta sal? |  | Taste it, does it need salt? |
+Огонь слишком сильный. | El fuego está muy fuerte. |  | The heat is too high. |
+Помешивай. | Revolvé. |  | Keep stirring. |
+Накрой на стол. | Poné la mesa. |  | Set the table. |
+Помой посуду. | Lavá los platos. |  | Wash the dishes. |
+Закончился газ. | Se terminó el gas. |  | We ran out of gas. |
+Нужно купить новый баллон. | Hay que comprar una garrafa nueva. |  | We need to buy a new gas bottle. |
+Кто разожжёт огонь для асадо? | ¿Quién prende el fuego para el asado? |  | Who's lighting the fire for the barbecue? |
+Мясо ещё сырое. | La carne todavía está cruda. |  | The meat is still raw. |
+
+@ free | Хобби и свободное время | хобби, отдых, выходные
+Что ты делаешь на выходных? | ¿Qué hacés el fin de semana? |  | What are you doing this weekend? |
+Пойдём на рыбалку? | ¿Vamos a pescar? |  | Shall we go fishing? |
+Ты любишь читать? | ¿Te gusta leer? |  | Do you like reading? |
+Я играю на гитаре. | Toco la guitarra. |  | I play the guitar. |
+Пойдём в кино? | ¿Vamos al cine? |  | Shall we go to the movies? |
+Какой фильм посмотрим? | ¿Qué película vemos? |  | Which movie shall we watch? |
+Поедем на речку? | ¿Vamos al río? |  | Shall we go to the river? |
+Давай устроим асадо у меня. | Hagamos un asado en mi casa. |  | Let's have a barbecue at my place. |
+Я свободен после шести. | Estoy libre después de las seis. |  | I'm free after six. |
+Мне нравится эта песня. | Me gusta esta canción. |  | I like this song. |
+Где здесь можно погулять? | ¿Dónde se puede pasear por acá? |  | Where can you go for a walk around here? |
+У меня нет настроения. | No tengo ganas. |  | I'm not in the mood. |
+Давай в другой раз. | Mejor otro día. |  | Let's do it another time. |

@@ -63,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import py.amigo.coach.AmigoLog
 import py.amigo.coach.Prefs
 import py.amigo.coach.audio.MicMode
 import py.amigo.coach.audio.VoiceState
@@ -111,6 +112,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        AmigoLog.init(this)
         prefs = Prefs(this)
         // "Окей Google, открой Амиго" should be enough to begin a lesson. A rotated screen is not a launch;
         // a task restored after the system killed the app is.

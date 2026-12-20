@@ -10,6 +10,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import android.util.Log
+import py.amigo.coach.AmigoLog
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -53,7 +54,11 @@ class Speaker(context: Context) {
     var engineName: String = ""
         private set
 
-    suspend fun init(): Boolean = initLock.withLock { connect() }
+    suspend fun init(): Boolean = initLock.withLock {
+        val ok = connect()
+        if (ok && voiceCache == null) refreshVoices()
+        ok
+    }
 
     private suspend fun connect(): Boolean = withContext(Dispatchers.Main) {
         if (tts != null) return@withContext true
@@ -93,10 +98,28 @@ class Speaker(context: Context) {
         if (cont.isActive) cont.resume(ok)
     }
 
-    private fun voices(engine: TextToSpeech): List<Voice> = try {
+    /**
+     * Asking the engine for its voices is a slow call (about 0.4 s on a Redmi), and it used to be made
+     * before every utterance on the main thread: pauses in the dialogue and a frozen screen. The list is
+     * now read once and refreshed only when the screen comes back (new voices may have been installed).
+     */
+    @Volatile private var voiceCache: List<Voice>? = null
+    private var currentVoice: Voice? = null
+
+    private fun voices(engine: TextToSpeech): List<Voice> = voiceCache ?: loadVoices(engine).also { voiceCache = it }
+
+    private fun loadVoices(engine: TextToSpeech): List<Voice> = try {
         engine.voices?.toList().orEmpty()
     } catch (e: RuntimeException) {
         emptyList()
+    }
+
+    /** Re-reads the list of voices, off the main thread. */
+    suspend fun refreshVoices() {
+        val engine = tts ?: return
+        val fresh = withContext(Dispatchers.IO) { loadVoices(engine) }
+        voiceCache = fresh
+        currentVoice = null
     }
 
     private fun pickVoice(engine: TextToSpeech, tags: List<String>): Voice? {
@@ -153,11 +176,15 @@ class Speaker(context: Context) {
         val engine = tts ?: return@withContext Spoken.ENGINE_DOWN
         val voice = pickVoice(engine, tags)
         if (voice != null) {
-            engine.voice = voice
+            if (voice != currentVoice) {
+                engine.voice = voice
+                currentVoice = voice
+            }
         } else {
             val locale = tags.map { Locale.forLanguageTag(it) }
                 .firstOrNull { engine.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE } ?: return@withContext Spoken.NO
             engine.language = locale
+            currentVoice = null
         }
         engine.setSpeechRate(rate)
         engine.setAudioAttributes(attributes)
@@ -180,7 +207,10 @@ class Speaker(context: Context) {
         when {
             refused -> Spoken.ENGINE_DOWN
             played == true -> Spoken.YES
-            else -> Spoken.NO
+            else -> {
+                AmigoLog.w(if (played == null) "speech timed out: $text" else "speech failed: $text")
+                Spoken.NO
+            }
         }
     }
 
@@ -279,6 +309,8 @@ class Speaker(context: Context) {
     fun shutdown() {
         tts?.shutdown()
         tts = null
+        voiceCache = null
+        currentVoice = null
     }
 
     companion object {

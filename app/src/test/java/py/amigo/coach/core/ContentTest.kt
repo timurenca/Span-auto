@@ -57,6 +57,19 @@ class ContentTest {
     }
 
     @Test
+    fun theTopicsAskedForInDecemberExistWithSpanishAndEnglish() {
+        val parser = CommandParser(asset("commands.txt"), asset("ru_fillers.txt"), deck.topics)
+        for ((id, keyword) in listOf("med" to "медицина", "pool" to "бассейн", "poolcare" to "химия", "ac" to "кондиционер",
+            "elec" to "электрика", "travel" to "путешествие", "airport" to "аэропорт", "rent" to "аренда",
+            "party" to "вечеринка", "w-pool" to "оборудование")) {
+            val items = deck.items.filter { it.topic == id }
+            assertTrue("$id has material", items.size >= 10)
+            assertTrue("$id: Spanish and English everywhere", items.all { it.text(Lang.ES) != null && it.text(Lang.EN) != null })
+            assertEquals(Command(Action.TOPIC, id), parser.parse(listOf(Heard("амиго", 1f), Heard("тема", 1f), Heard(keyword, 1f))))
+        }
+    }
+
+    @Test
     fun mixedDeckInterleavesPhrasesAndWords() {
         val mixed = deck.select(Lang.ES, KindFilter.ALL, null)
         assertEquals(listOf(Kind.PHRASE, Kind.PHRASE, Kind.WORD, Kind.PHRASE, Kind.PHRASE, Kind.WORD), mixed.take(6).map { it.kind })

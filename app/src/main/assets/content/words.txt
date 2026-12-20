@@ -415,3 +415,196 @@
 птица | pájaro | pássaro | bird | guyra
 корова | vaca | vaca | cow | vaka
 лошадь | caballo | cavalo | horse | kavaju
+
+@ w-pool | Слова: бассейн | оборудование, насосы
+бассейн | piscina | | swimming pool |
+бассейн (по-местному) | pileta | | pool |
+насос | bomba | | pump |
+фильтр | filtro | | filter |
+скиммер | skimmer | | skimmer |
+форсунка | retorno | | return jet |
+донный слив | sumidero | | main drain |
+клапан | válvula | | valve |
+манометр | manómetro | | pressure gauge |
+хлор | cloro | | chlorine |
+кислотность | acidez | | acidity |
+альгицид | alguicida | | algaecide |
+таблетка | pastilla | | tablet |
+поплавок-дозатор | flotador | | floater |
+пылесос | aspiradora | | vacuum cleaner |
+сачок | red | | net |
+щётка | cepillo | | brush |
+шланг | manguera | | hose |
+плитка | cerámica | | tile |
+мозаика | venecita | | mosaic |
+стеклопластик | fibra de vidrio | | fiberglass |
+бортик | borde | | coping |
+подогрев | climatización | | heating |
+тент | lona | | cover |
+утечка | pérdida | | leak |
+глубина | profundidad | | depth |
+уровень воды | nivel del agua | | water level |
+
+@ w-ac | Слова: кондиционер | холодильное, фреон
+кондиционер | aire acondicionado | | air conditioner |
+внутренний блок | unidad interior | | indoor unit |
+наружный блок | unidad exterior | | outdoor unit |
+компрессор | compresor | | compressor |
+вентилятор | ventilador | | fan |
+фреон | gas refrigerante | | refrigerant |
+медная труба | caño de cobre | | copper pipe |
+утеплитель трубы | aislante | | insulation |
+дренаж | desagüe | | drain |
+кронштейн | ménsula | | bracket |
+пульт | control remoto | | remote control |
+плата | placa | | circuit board |
+датчик | sensor | | sensor |
+термостат | termostato | | thermostat |
+конденсатор | capacitor | | capacitor |
+мощность | potencia | | power |
+вакуумный насос | bomba de vacío | | vacuum pump |
+манометрический коллектор | manifold | | gauge manifold |
+утечка фреона | fuga de gas | | refrigerant leak |
+холодильник | heladera | | fridge |
+морозилка | freezer | | freezer |
+
+@ w-elec | Слова: электрика и сантехника | проводка, розетки
+электричество | electricidad | | electricity |
+выключатель | llave de luz | | light switch |
+автомат | llave térmica | | circuit breaker |
+щиток | tablero | | electrical panel |
+лампочка | foco | | light bulb |
+заземление | puesta a tierra | | ground |
+напряжение | tensión | | voltage |
+счётчик | medidor | | meter |
+удлинитель | alargue | | extension cord |
+изолента | cinta aisladora | | electrical tape |
+смеситель | grifería | | mixer tap |
+унитаз | inodoro | | toilet |
+раковина | lavatorio | | washbasin |
+душ | ducha | | shower |
+водонагреватель | termotanque | | water heater |
+бак для воды | tanque de agua | | water tank |
+септик | pozo ciego | | septic tank |
+канализация | cloaca | | sewer |
+прокладка | junta | | gasket |
+скважина | pozo | | well |
+
+@ w-med | Слова: медицина | болезни, симптомы
+медсестра | enfermera | | nurse |
+скорая помощь | ambulancia | | ambulance |
+обезболивающее | analgésico | | painkiller |
+рецепт | receta | | prescription |
+укол | inyección | | injection |
+прививка | vacuna | | vaccine |
+анализ | análisis | | test |
+рентген | radiografía | | X-ray |
+температура | fiebre | | fever |
+кашель | tos | | cough |
+простуда | resfrío | | cold |
+аллергия | alergia | | allergy |
+давление | presión | | blood pressure |
+рана | herida | | wound |
+ожог | quemadura | | burn |
+перелом | fractura | | fracture |
+инфекция | infección | | infection |
+страховка | seguro médico | | health insurance |
+беременная | embarazada | | pregnant |
+
+@ w-travel | Слова: путешествие | багаж, чемоданы
+аэропорт | aeropuerto | | airport |
+самолёт | avión | | plane |
+рейс | vuelo | | flight |
+чемодан | valija | | suitcase |
+багаж | equipaje | | luggage |
+виза | visa | | visa |
+посадка | embarque | | boarding |
+пересадка | escala | | layover |
+гостиница | hotel | | hotel |
+номер в гостинице | habitación | | room |
+бронь | reserva | | reservation |
+карта | mapa | | map |
+экскурсия | excursión | | tour |
+гид | guía | | guide |
+пляж | playa | | beach |
+водопад | cascada | | waterfall |
+сувенир | recuerdo | | souvenir |
+автовокзал | terminal de ómnibus | | bus station |
+отпуск | vacaciones | | vacation |
+
+@ w-house | Слова: дом и мебель | мебель, комнаты
+спальня | dormitorio | | bedroom |
+гостиная | sala | | living room |
+двор | patio | | yard |
+гараж | garaje | | garage |
+крыша | techo | | roof |
+пол | piso | | floor |
+потолок | cielorraso | | ceiling |
+шкаф | ropero | | wardrobe |
+диван | sofá | | sofa |
+полка | estante | | shelf |
+зеркало | espejo | | mirror |
+подушка | almohada | | pillow |
+простыня | sábana | | sheet |
+полотенце | toalla | | towel |
+стиральная машина | lavarropas | | washing machine |
+плита | cocina a gas | | stove |
+микроволновка | microondas | | microwave |
+вентилятор (потолочный) | ventilador de techo | | ceiling fan |
+забор | muralla | | wall |
+
+@ w-car | Слова: машина | автозапчасти, запчасти
+двигатель | motor | | engine |
+аккумулятор | batería | | battery |
+шина | cubierta | | tire |
+колесо | rueda | | wheel |
+тормоза | frenos | | brakes |
+дизельное топливо | diésel | | diesel |
+заправка | estación de servicio | | gas station |
+руль | volante | | steering wheel |
+коробка передач | caja de cambios | | gearbox |
+сцепление | embrague | | clutch |
+фары | luces | | headlights |
+зеркало заднего вида | espejo retrovisor | | rearview mirror |
+ремень | correa | | belt |
+радиатор | radiador | | radiator |
+запчасть | repuesto | | spare part |
+эвакуатор | grúa | | tow truck |
+права | registro de conducir | | driver's license |
+штраф | multa | | fine |
+
+@ w-clothes | Слова: одежда и цвета | одежда, цвета
+рубашка | camisa | | shirt |
+футболка | remera | | T-shirt |
+брюки | pantalón | | trousers |
+шорты | short | | shorts |
+платье | vestido | | dress |
+куртка | campera | | jacket |
+шлёпанцы | chancletas | | flip-flops |
+шляпа | sombrero | | hat |
+очки | lentes | | glasses |
+серый | gris | | gray |
+коричневый | marrón | | brown |
+размер | talle | | size |
+
+@ w-jobs | Слова: профессии | профессии
+строитель | albañil | | builder |
+электрик | electricista | | electrician |
+сантехник | plomero | | plumber |
+механик | mecánico | | mechanic |
+мастер по кондиционерам | técnico en refrigeración | | air conditioning technician |
+сварщик | soldador | | welder |
+плотник | carpintero | | carpenter |
+маляр | pintor | | painter |
+садовник | jardinero | | gardener |
+архитектор | arquitecto | | architect |
+инженер | ingeniero | | engineer |
+юрист | abogado | | lawyer |
+нотариус | escribano | | notary |
+учитель | profesor | | teacher |
+продавец | vendedor | | salesperson |
+повар | cocinero | | cook |
+водитель | chofer | | driver |
+охранник | guardia | | security guard |
+полицейский | policía | | police officer |
+хозяин | dueño | | owner |

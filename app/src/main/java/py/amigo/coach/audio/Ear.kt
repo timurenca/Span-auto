@@ -5,7 +5,7 @@ import android.content.Context
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.os.SystemClock
-import android.util.Log
+import py.amigo.coach.AmigoLog
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -48,7 +48,7 @@ class Ear(context: Context) {
     private val models = HashMap<String, Model>()
     private var commandRecognizer: Recognizer? = null
     private var commandKey: List<String>? = null
-    private var record: AudioRecord? = null
+    @Volatile private var record: AudioRecord? = null
     private val buffer = ShortArray(CHUNK)
 
     fun isLoaded(name: String): Boolean = synchronized(models) { models.containsKey(name) }
@@ -78,21 +78,25 @@ class Ear(context: Context) {
             val min = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             val rec = AudioRecord(source, SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, SAMPLE_RATE * 2))
             if (rec.state != AudioRecord.STATE_INITIALIZED) {
+                AmigoLog.w("microphone (source $source) did not initialise")
                 rec.release()
                 return@withContext false
             }
             rec.startRecording()
             if (rec.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
+                AmigoLog.w("microphone (source $source) did not start recording")
                 rec.release()
                 return@withContext false
             }
             record = rec
             true
         } catch (e: RuntimeException) {
-            Log.w("Amigo", "cannot open the microphone", e)
+            AmigoLog.w("cannot open the microphone (source $source)", e)
             false
         }
     }
+
+    val micOpen: Boolean get() = record != null
 
     suspend fun closeMic() = withContext(dispatcher) { closeMicNow() }
 
@@ -108,7 +112,15 @@ class Ear(context: Context) {
         val rec = record ?: return@withContext Result(emptyList(), emptyList(), spoke = false, micOk = false)
         val targetRec = if (request.targetModel != null && request.targetGrammar != null) {
             val model = synchronized(models) { models[request.targetModel] }
-            model?.let { Recognizer(it, SAMPLE_RATE.toFloat(), json(request.targetGrammar)).apply { setWords(true) } }
+            // A recogniser that cannot be built must cost one ungraded answer, not the whole lesson.
+            model?.let {
+                try {
+                    Recognizer(it, SAMPLE_RATE.toFloat(), json(request.targetGrammar)).apply { setWords(true) }
+                } catch (e: Exception) {
+                    AmigoLog.w("cannot build the answer recogniser", e)
+                    null
+                }
+            }
         } else null
         val commandRec = request.commandGrammar?.let { commandRecognizer(it) }
         val target = ArrayList<Heard>()
@@ -130,6 +142,7 @@ class Ear(context: Context) {
                 val got = rec.read(buffer, filled, buffer.size - filled, AudioRecord.READ_NON_BLOCKING)
                 val now = SystemClock.elapsedRealtime()
                 if (got < 0 || now - lastData > STALL_MS) {
+                    AmigoLog.w(if (got < 0) "microphone read failed: $got" else "microphone gave no sound for ${now - lastData} ms")
                     micOk = false
                     break
                 }
@@ -189,9 +202,16 @@ class Ear(context: Context) {
             return existing
         }
         existing?.close()
-        return Recognizer(model, SAMPLE_RATE.toFloat(), json(grammar)).apply { setWords(true) }.also {
-            commandRecognizer = it
-            commandKey = grammar
+        commandRecognizer = null
+        commandKey = null
+        return try {
+            Recognizer(model, SAMPLE_RATE.toFloat(), json(grammar)).apply { setWords(true) }.also {
+                commandRecognizer = it
+                commandKey = grammar
+            }
+        } catch (e: Exception) {
+            AmigoLog.w("cannot build the command recogniser", e)
+            null
         }
     }
 

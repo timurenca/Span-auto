@@ -29,6 +29,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
@@ -44,6 +45,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
+import py.amigo.coach.AmigoLog
 import py.amigo.coach.Prefs
 import py.amigo.coach.R
 import py.amigo.coach.audio.AudioRouter
@@ -146,6 +148,7 @@ class CoachService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        AmigoLog.init(this)
         prefs = Prefs(this)
         speaker = Speaker(this)
         ear = Ear(this)
@@ -154,6 +157,7 @@ class CoachService : Service() {
             fun read(name: String) = assets.open("content/$name").bufferedReader().use { it.readText() }
             val deck = ContentParser.deck(read("phrases.txt"), read("words.txt"))
             deckCache = deck
+            AmigoLog.i("content: ${deck.items.size} items in ${deck.topics.size} topics")
             Content(deck, Vocab.parse(read("vocab.txt")), CommandParser(read("commands.txt"), read("ru_fillers.txt"), deck.topics))
         }
         createChannel()
@@ -196,7 +200,7 @@ class CoachService : Service() {
             ServiceCompat.startForeground(this, NOTIFICATION, buildNotification(), types)
         } catch (e: RuntimeException) {
             // Android refuses a microphone service that is started while the app is not on screen.
-            Log.w(TAG, "cannot start in the foreground", e)
+            AmigoLog.w("cannot start in the foreground", e)
             update { copy(error = "Открой приложение и нажми «Начать»: Android не даёт включить микрофон из фона.") }
             return
         }
@@ -205,16 +209,18 @@ class CoachService : Service() {
         while (external.tryReceive().isSuccess) Unit
         pausedByFocus = false
         silentCards = 0
+        AmigoLog.i("lesson start: ${prefs.lang} ${prefs.kind} topic=${prefs.topic} mic=${prefs.mic}")
         session = scope.launch {
             try {
                 runSession()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                Log.e(TAG, "lesson failed", e)
+                AmigoLog.e("lesson failed", e)
                 update { copy(error = "Что-то сломалось: ${e.message ?: e.javaClass.simpleName}") }
             } finally {
                 withContext(NonCancellable) {
+                    AmigoLog.i("lesson end")
                     speaker.stop()
                     ear.closeMic()
                     releaseSessionResources()
@@ -274,6 +280,8 @@ class CoachService : Service() {
     /** Which voices the phone has. Opens the speech engine if needed. */
     suspend fun voiceReport(): List<Pair<String, VoiceState>> {
         if (!speaker.init()) return emptyList()
+        // Voices may have been downloaded while the user was in the phone's settings.
+        speaker.refreshVoices()
         return listOf(
             "Русский" to speaker.voiceState(Lang.RU_TTS),
             "Español" to speaker.voiceState(Lang.ES.ttsTags),
@@ -404,14 +412,29 @@ class CoachService : Service() {
     }
 
     /** The headset's microphone is gone or never came: go on with the phone's own. */
-    private suspend fun usePhoneMic() {
+    private suspend fun usePhoneMic(): Boolean {
+        AmigoLog.i("switching to the phone microphone")
         ear.closeMic()
         router.release()
         router.acquire(MicMode.PHONE, ::onFocusChange)
         speaker.attributes = router.playbackAttributes
-        ear.openMic(router.recordSource)
+        val ok = ear.openMic(router.recordSource)
         routeChangedAt = SystemClock.elapsedRealtime()
         update { copy(headsetMic = false) }
+        return ok
+    }
+
+    /**
+     * The microphone stopped delivering sound: a phone call, the voice assistant or another app took it,
+     * or the Bluetooth link hiccupped. Before, this ended the lesson; now the microphone is opened again.
+     */
+    private suspend fun reopenMic(): Boolean {
+        AmigoLog.w("reopening the microphone")
+        ear.closeMic()
+        if (router.headsetMic && !router.headsetConnected()) return usePhoneMic()
+        delay(300)
+        if (ear.openMic(router.recordSource)) return true
+        return router.headsetMic && usePhoneMic()
     }
 
     private suspend fun prepareModels(lang: Lang): Boolean {
@@ -427,7 +450,7 @@ class CoachService : Service() {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
-            Log.e(TAG, "cannot load speech model", e)
+            AmigoLog.e("cannot load speech model", e)
             false
         }
     }
@@ -469,6 +492,7 @@ class CoachService : Service() {
         var attempts = 0
         var recallFailed = false
         var helped = false
+        var micRetries = 0
 
         update { copy(ru = item.ru, target = if (stage == Stage.RECALL) "…" else text, heard = "", verdict = Verdict.NONE) }
         syncMediaSession()
@@ -500,6 +524,8 @@ class CoachService : Service() {
                 )
             )
             if (!result.micOk) {
+                if (micRetries++ < MIC_RETRIES && reopenMic()) continue
+                AmigoLog.e("microphone is dead, ending the lesson")
                 update { copy(error = "Микрофон перестал отвечать. Попробуй другой режим микрофона в настройках.") }
                 return CardEnd.Cmd(Command(Action.STOP))
             }
@@ -507,6 +533,8 @@ class CoachService : Service() {
             val command = if (eval.passed) null else c.commands.parse(result.command).takeIf { !graded || eval.score < COMMAND_MAX_SCORE }
             val heardText = result.target.filter { it.word != Evaluator.UNK }.joinToString(" ") { it.word }
             val passed = if (graded) eval.passed else result.spoke && command == null
+            AmigoLog.i("${item.id} ${stage.name.lowercase()}: heard «$heardText» score=${"%.2f".format(eval.score)} " +
+                "passed=$passed command=${command?.action} commandWords=${result.command.joinToString(" ") { it.word }}")
 
             when {
                 passed -> {
@@ -657,6 +685,7 @@ class CoachService : Service() {
 
     /** Returns true to go on with the lesson, false to end it. */
     private suspend fun pause(c: Content, reason: PauseReason): Boolean {
+        AmigoLog.i("pause: $reason")
         update { copy(paused = true, phase = Phase.PAUSED, status = "Пауза. Скажи: «Амиго, продолжай»") }
         syncMediaSession()
         if (reason != PauseReason.FOCUS) {
@@ -688,7 +717,11 @@ class CoachService : Service() {
                     }
                 }
                 is Raced.Value -> {
-                    if (!raced.value.micOk) delay(1_000)
+                    if (!raced.value.micOk) {
+                        // Without this the pause could no longer hear «Амиго, продолжай» after a phone call.
+                        delay(1_000)
+                        reopenMic()
+                    }
                     val command = c.commands.parse(raced.value.command, requireWake = true)
                     when (command?.action) {
                         null, Action.PAUSE, Action.HELP, Action.STATS, Action.KNOWN -> Unit
@@ -716,12 +749,16 @@ class CoachService : Service() {
     }
 
     /** Runs [block] until it finishes or a button / headset key / focus change interrupts it. */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun <T> race(block: suspend () -> T): Raced<T> = coroutineScope {
         val work = async { block() }
         val interrupt = async { external.receive() }
         select<Raced<T>> {
             work.onAwait {
                 interrupt.cancel()
+                // A button pressed at the very moment the work ended was already taken off the channel:
+                // put it back, otherwise the press is silently lost.
+                if (interrupt.isCompleted && !interrupt.isCancelled) external.trySend(interrupt.getCompleted())
                 Raced.Value(it)
             }
             interrupt.onAwait {
@@ -740,6 +777,7 @@ class CoachService : Service() {
 
     /** A lesson of beeps only is worse than an error on the screen. */
     private fun speechFailed(language: String) {
+        AmigoLog.w("could not speak ($language)")
         if (speechFailureShown) return
         speechFailureShown = true
         if (_state.value.error == null) update {
@@ -809,6 +847,7 @@ class CoachService : Service() {
     // ---------------------------------------------------------------- system plumbing
 
     private fun onFocusChange(change: Int) {
+        AmigoLog.i("audio focus change: $change")
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (!_state.value.paused) {
                 // A phone call or another player: stop talking and wait quietly.
@@ -935,6 +974,8 @@ class CoachService : Service() {
         /** A command is believed only when the answer itself was clearly not the phrase. */
         private const val COMMAND_MAX_SCORE = 0.5f
         private const val SILENT_LIMIT = 3
+        /** How many times one card may reopen a microphone that went silent before the lesson gives up. */
+        private const val MIC_RETRIES = 2
         private const val PAUSE_LIMIT_MS = 10 * 60 * 1000L
 
         private val PRAISE = mapOf(
@@ -951,7 +992,7 @@ class CoachService : Service() {
             "По словам — произнесу медленно, по одному слову. Перевод — напомню по-русски. " +
             "Не знаю — подскажу ответ. Медленнее или быстрее — скорость речи. Пауза — подожду. " +
             "Остальное говори с моим именем. Амиго, учим слова. Амиго, учим фразы. Амиго, всё вместе. " +
-            "Амиго, тема магазин. Тема знакомство, тема таможня и другие. Амиго, все темы — снять выбор. " +
+            "Амиго, тема магазин. Тема бассейн, тема кондиционер, тема аренда, тема путешествие и другие. Амиго, все темы — снять выбор. " +
             "Амиго, испанский, португальский, английский или гуарани — смена языка. " +
             "Амиго, легко — больше не спрашивать эту фразу. Амиго, статистика — сколько выучено. " +
             "Амиго, продолжай — снять с паузы. Амиго, хватит — закончить урок."
