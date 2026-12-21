@@ -97,9 +97,10 @@ details>summary{cursor:pointer}
   <input type="file" id="f-shot" accept="image/*" capture="environment" hidden>
   <input type="file" id="f-gal" accept="image/*,video/*" multiple hidden>
   <input type="file" id="f-vrec" accept="video/*" capture="environment" hidden>
-  <div id="live" class="stage" hidden>
+  <div id="live" class="stage" hidden style="min-height:240px">
     <video id="vid" playsinline muted></video>
     <canvas class="ov" id="ov"></canvas>
+    <div id="live-msg" style="position:absolute;left:0;right:0;top:0;padding:16px;background:rgba(0,0,0,.65);color:#fff;font-size:17px;text-align:center" hidden></div>
     <div class="bar"><button id="b-flip">Камера</button><button id="b-grab">Снимок</button><button id="b-stop">Закрыть</button></div>
   </div>
   <div class="prog" id="prog" hidden><i></i></div>

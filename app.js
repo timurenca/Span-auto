@@ -1,6 +1,6 @@
 'use strict';
 {
-const VERSION = '0.5.0';
+const VERSION = '0.5.2';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\(.*?\)/g, ' ').replace(/[^a-zа-я0-9ñáéíóúü ]/gi, ' ').replace(/\s+/g, ' ').trim();
@@ -339,11 +339,20 @@ async function handleVideo(file) {
 let stream = null, facing = 'environment', loopT = null, lastSaid = {}, streak = {};
 async function startLive() {
   results = []; $('#out').innerHTML = ''; $('#tip').hidden = true;
+  $('#live').hidden = false; $('#live-msg').hidden = false; $('#live-msg').textContent = 'Включаю камеру… Если появится вопрос о камере, нажмите «Разрешить».';
+  const v = $('#vid');
   try {
-    await loadModels();
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 } }, audio: false });
-  } catch (e) { toast('Камера недоступна: ' + e.message, 4000); return; }
-  const v = $('#vid'); v.srcObject = stream; await v.play(); $('#live').hidden = false; tick();
+  } catch (e) {
+    $('#live').hidden = true;
+    const msg = /NotAllowed|Permission/i.test(e.name + e.message) ? 'Камера запрещена. Разрешите её: значок камеры в адресной строке (на телефоне: Настройки → Приложения → Клиенты → Разрешения → Камера).'
+      : /NotFound|Overconstrained/i.test(e.name) ? 'Камера не найдена. Нажмите «Фото» или «Из галереи».' : 'Камера не включилась: ' + e.message;
+    $('#out').innerHTML = `<div class="card warn"><b>${esc(msg)}</b></div>`; return;
+  }
+  v.srcObject = stream; await v.play().catch(() => {});
+  $('#live-msg').textContent = 'Готовлю узнавание лиц…';
+  try { await loadModels(); } catch (e) { $('#live-msg').textContent = 'Не удалось загрузить узнавание: ' + e.message; return; }
+  $('#live-msg').hidden = true; tick();
 }
 function stopLive() {
   clearTimeout(loopT); loopT = null;
